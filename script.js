@@ -5,13 +5,14 @@
   const videoPanel = document.getElementById('videoPanel');
   const othersPanel = document.getElementById('othersPanel');
   const quizPanel = document.getElementById('quizPanel');
+  const factoryPanel = document.getElementById('factoryPanel');
   const groupVideo = document.getElementById('groupVideo');
   const videoPlaceholder = document.getElementById('videoPlaceholder');
   const grid = document.getElementById('overviewGrid');
   const currentLabel = document.getElementById('currentSlide');
   const progress = document.getElementById('progressBar');
-  const panels = [videoPanel, othersPanel, quizPanel];
-  const entryModes = ['welcome-mode', 'video-mode', 'others-mode', 'quiz-mode'];
+  const panels = [videoPanel, othersPanel, quizPanel, factoryPanel];
+  const entryModes = ['welcome-mode', 'video-mode', 'others-mode', 'quiz-mode', 'factory-mode'];
   const quizQuestions = [
     {
       question: 'Como interpretar a relação entre ORDEM e MANUTENÇÃO no modelo?',
@@ -299,8 +300,13 @@
     setPanel(quizPanel, 'quiz', 'Quiz de revisão · Grupo Vingadores | SENAI');
     resetQuiz();
   });
+  document.getElementById('factoryOption').addEventListener('click', () => {
+    setPanel(factoryPanel, 'factory', 'Turno em Alerta · Grupo Vingadores | SENAI');
+    document.getElementById('factoryStart').focus();
+  });
   document.getElementById('videoBackButton').addEventListener('click', () => openOthers('videoOption'));
   document.getElementById('quizBackButton').addEventListener('click', () => openOthers('quizOption'));
+  document.getElementById('factoryBackButton').addEventListener('click', () => { window.FactoryGame?.stop(); openOthers('factoryOption'); });
   document.getElementById('quizNextButton').addEventListener('click', advanceQuiz);
   document.getElementById('quizRestartButton').addEventListener('click', resetQuiz);
 
@@ -343,6 +349,10 @@
     }
     if (document.body.classList.contains('quiz-mode')) {
       if (event.key === 'Escape') openOthers('quizOption');
+      return;
+    }
+    if (document.body.classList.contains('factory-mode')) {
+      if (event.key === 'Escape' && document.getElementById('factoryDialogue').hidden) openOthers('factoryOption');
       return;
     }
     if (overview.classList.contains('open')) {

@@ -75,7 +75,27 @@
           <span class="other-option-copy"><strong>Quiz de revisão</strong><small>6 perguntas rápidas sobre o conteúdo</small></span>
           <span class="other-option-arrow" aria-hidden="true">→</span>
         </button>
+        <button class="other-option" id="factoryOption" type="button">
+          <span class="other-option-icon factory-option-icon" aria-hidden="true">▦</span>
+          <span class="other-option-copy"><strong>Turno em Alerta</strong><small>Explore a fábrica e investigue os registros</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
       </div>
+    </div>
+  </section>
+  <section class="video-panel factory-panel" id="factoryPanel" aria-labelledby="factoryTitle" hidden>
+    <button class="video-back" id="factoryBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="factory-shell">
+      <div class="factory-heading"><div><p class="menu-kicker"><span aria-hidden="true"></span>AVENTURA PIXEL ART</p><h2 id="factoryTitle">Turno em Alerta</h2></div><p id="factoryStatus" class="factory-status">0/5 etapas · objetivo: investigar os registros e parar com segurança</p></div>
+      <div class="factory-game-frame">
+        <canvas id="factoryCanvas" width="960" height="540" tabindex="0" role="img" aria-label="Jogo lateral em pixel art dentro de uma fábrica. Use as setas para andar e E para interagir."></canvas>
+        <div class="factory-prompt" id="factoryPrompt">Comece o turno</div>
+        <div class="factory-dialogue" id="factoryDialogue" hidden role="dialog" aria-modal="true" aria-labelledby="factorySpeaker">
+          <p id="factorySpeaker" class="factory-speaker"></p><p id="factoryText" class="factory-text"></p><div id="factoryChoices" class="factory-choices"></div>
+        </div>
+        <div class="factory-start"><button class="quiz-next-button" id="factoryStart" type="button">Começar o turno</button></div>
+      </div>
+      <div class="factory-controls"><div class="factory-move"><button type="button" data-move="ArrowLeft" aria-label="Andar para a esquerda">←</button><button type="button" data-move="ArrowRight" aria-label="Andar para a direita">→</button></div><button type="button" id="factoryInteract" class="factory-interact">E · Interagir</button><button type="button" id="factoryReset" class="factory-reset">Reiniciar turno</button><span>Setas ou A/D para andar · E para conversar/interagir · Esc fecha diálogo</span></div>
     </div>
   </section>
   <section class="video-panel quiz-panel" id="quizPanel" aria-labelledby="quizTitle" hidden>
@@ -184,6 +204,7 @@
   <nav class="deck-controls" aria-label="Navegação entre slides"><button id="prevButton" class="nav-button" aria-label="Slide anterior">← <span>ANTERIOR</span></button><div class="dot-nav" id="dotNav" aria-label="Selecionar slide"></div><button id="nextButton" class="nav-button next-nav" aria-label="Próximo slide"><span>PRÓXIMO</span> →</button></nav>
   <div class="overview" id="overview" aria-hidden="true"><div class="overview-header"><h2>Ir para slide</h2><button class="icon-button" id="closeOverview" aria-label="Fechar lista de slides">Fechar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
   <noscript><style>html,body{height:auto;min-height:100%;overflow:auto!important}.welcome-screen,.video-panel{display:none!important}.welcome-mode .deck{display:block!important}.slide{display:flex!important;position:relative;min-height:90vh}.slides{height:auto}.deck{position:relative;inset:auto;overflow:visible;padding-top:var(--bar)}.slide-counter,.progress-track,.deck-controls,.topbar{display:none!important}.original-slide-image{width:100%;height:auto}.visually-hidden{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style><div class="noscript-note">JavaScript está desativado: os slides originais estão disponíveis em sequência para leitura.</div></noscript>
+  <script src="./factory-game.js" defer></script>
   <script src="./script.js" defer></script>
 </body>
 </html>
