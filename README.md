@@ -39,8 +39,7 @@ No menu inicial, **Começar** abre os 21 slides. A opção **Outros** reúne o v
 O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pontuação ao final. O painel foi ampliado para ocupar mais espaço em telas grandes e celulares. **Ele não fecha sozinho:** depois do resultado, continua aberto até a pessoa escolher **Refazer quiz** ou **Voltar para Outros**. Os slides originais não foram alterados.
 
 ### Jogo “Turno em Alerta”
-
-A versão ativa é a **2.1**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. A fábrica é vista de cima, com setores conectados — escritório, linha de produção, arquivo de manutenção e sala de dados — e movimento livre em quatro direções. O operador reúne quatro evidências (OS-048, relato da operadora, livro de manutenção e etiqueta da prensa) e cruza as pistas em quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`. As alternativas são embaralhadas, a investigação registra tentativas refeitas e a decisão final produz consequências distintas; é possível começar de novo. Use as setas ou W/A/S/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. As versões 1.0 e 2.0 estão preservadas em `versoes-antigas/`; o código ativo segue estático e compatível com GitHub Pages. A identificação de versão permanece apenas na documentação, não na interface do jogo.
+A versão ativa é a **2.2**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. A abertura começa com o operador junto à prensa 04: a OS-048 registra três serviços, mas o turno confirma apenas uma lubrificação, então o sistema bloqueia a máquina por inconsistência no banco de dados. O operador deve investigar a ordem, o relato, o livro e a placa da máquina, corrigir os registros com segurança e só liberar a prensa após inspeção. A fábrica é vista de cima, com setores conectados — escritório, linha de produção, arquivo de manutenção e sala de dados — e movimento livre em quatro direções. O jogo inclui quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`; as alternativas são embaralhadas e é possível começar de novo. Use as setas ou W/A/S/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. As versões 1.0, 2.0 e 2.1 estão preservadas em `versoes-antigas/`; o código ativo segue estático e compatível com GitHub Pages. A identificação de versão permanece apenas na documentação, não na interface do jogo.
 
 ## GitHub Pages
 
@@ -69,6 +68,7 @@ factory-game.js               lógica independente do jogo em Canvas, diálogos 
 versoes-antigas/README.md            índice das versões arquivadas do jogo
 versoes-antigas/1.0/               código, interface, estilos e nota da versão 1.0 (origem: commit bbb0788)
 versoes-antigas/2.0/               arquivos de aplicação e nota da versão 2.0 (origem: commit 55f89dd)
+versoes-antigas/2.1/               arquivos de aplicação e nota da versão 2.1 (origem: commit e36bc2c)
 assets/slides/slide-01.png … slide-21.png
                                páginas originais renderizadas a partir do PDF
 assets/group-jojo.mp4          vídeo curto em paisagem para o painel do grupo

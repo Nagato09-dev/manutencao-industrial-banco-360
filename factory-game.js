@@ -102,10 +102,12 @@
     active: false,
     finished: false,
     dialogOpen: false,
-    x: 840,
-    y: 600,
-    cameraX: 0,
-    cameraY: 0,
+    x: 1370,
+    y: 340,
+    cameraX: 840,
+    cameraY: 70,
+    storyOpening: true,
+    pressBlocked: false,
     lastFrame: 0,
     keys: Object.create(null),
     found: new Set(),
@@ -187,8 +189,12 @@
     rect(x - 10, y - 9 + bob, 20, 20, npc ? '#3c9c8b' : '#dfaa3e');
     rect(x - 8, y - 15 + bob, 16, 12, '#d6b18e');
     rect(x - 9, y - 18 + bob, 18, 7, npc ? '#d8d4c4' : '#f0d268');
-    rect(x - 13, y - 5 + bob, 5, 12, npc ? '#3c9c8b' : '#dfaa3e');
-    rect(x + 8, y - 5 + bob, 5, 12, npc ? '#3c9c8b' : '#dfaa3e');
+    rect(x - 13, y - 5, 5, 12, npc ? '#3c9c8b' : '#dfaa3e');
+    rect(x + 8, y - 5, 5, 12, npc ? '#3c9c8b' : '#dfaa3e');
+    if (!npc && state.storyOpening) {
+      rect(x + 10, y - 7, 13, 3, '#c4c9bd');
+      rect(x + 20, y - 10, 3, 8, '#c4c9bd');
+    }
     rect(x - 6, y + 10 + bob, 5, 7, '#273740');
     rect(x + 2, y + 10 + bob, 5, 7, '#273740');
   }
@@ -221,7 +227,8 @@
     } else if (station.kind === 'press') {
       rect(x - 70, y - 62, 140, 124, '#596568'); rect(x - 56, y - 50, 112, 96, '#25383b');
       rect(x - 43, y - 40, 86, 18, '#d0ae58');
-      rect(x - 18, y - 18, 36, 42, state.finished && state.outcome === 'safe' ? '#68a47a' : '#bd5548');
+      const pressColor = state.finished && state.outcome === 'safe' ? '#68a47a' : state.pressBlocked ? '#bd5548' : '#68a47a';
+      rect(x - 18, y - 18, 36, 42, pressColor);
       rect(x - 60, y + 30, 120, 12, '#a9a28a'); rect(x - 66, y - 58, 132, 8, '#bf5147');
     }
     textAt((done ? '✓ ' : '') + station.label, x, y - (station.kind === 'press' ? 72 : 34), c, 10);
@@ -279,7 +286,7 @@
     objective.textContent = state.finished
       ? (state.outcome === 'safe' ? 'Prensa isolada; aguarde inspeção técnica.' : 'Quase acidente registrado; reveja as evidências e tente novamente.')
       : state.found.size < evidence.length
-        ? 'Investigue os registros antes de concluir o que aconteceu.'
+        ? 'Investigue a OS-048, confirme os serviços e corrija a inconsistência antes de liberar a prensa.'
         : state.solved.size < 4
           ? 'Compare as pistas, resolva as análises e decida o próximo passo.'
           : 'Todas as evidências foram cruzadas. Vá ao painel da prensa e decida com segurança.';
@@ -373,7 +380,7 @@
     renderEvidence();
     draw();
     if (choice === 'safe') {
-      present('FINAL · PARADA SEGURA', 'Você manteve a prensa isolada, registrou a divergência sem apagar histórico e pediu inspeção antes de liberar a produção. A evidência indica registros incompatíveis — não prova quem os alterou. O turno termina com a máquina bloqueada e a equipe protegida.', [
+      present('FINAL · REGISTRO CORRIGIDO COM SEGURANÇA', 'Você preservou a lubrificação confirmada, desfez apenas os lançamentos suspeitos usando o SAVEPOINT e corrigiu, após conferir a placa, o código M-40 para M-04 no registro revisado. O histórico ficou íntegro. Como a inconsistência pode esconder uma falha real, você manteve a prensa isolada e pediu inspeção antes de liberar a produção.', [
         { label: 'Investigar de novo', run: start },
         { label: 'Voltar para Outros', run: () => document.getElementById('factoryBackButton').click() }
       ]);
@@ -398,7 +405,7 @@
     present('PAINEL DA PRENSA · DECISÃO FINAL', 'As pistas estão cruzadas e as análises foram registradas. O que você faz com a prensa 04?', shuffled([
       {
         correct: true,
-        label: 'Manter bloqueada, sinalizar a área, registrar a divergência e solicitar inspeção antes de religar.',
+        label: 'Corrigir a OS-048 com uma transação segura, sinalizar a área e manter a prensa bloqueada até inspeção.',
         run: () => finishInvestigation('safe')
       },
       {
@@ -429,11 +436,27 @@
   }
 
   function start() {
+    const beginInvestigation = () => {
+      state.storyOpening = false;
+      closeDialogue();
+    };
+    const showSupervisorBriefing = () => present('CHEFE DE TURNO · MISSÃO', 'Não force a partida nem apague o histórico. Confira a OS-048, converse com Marta, compare o livro de manutenção e a placa da máquina. Depois corrija apenas o que as evidências confirmam e mantenha a prensa bloqueada até a inspeção.', [
+      { label: 'Ir investigar', run: beginInvestigation }
+    ]);
+    const showDatabaseAlert = () => {
+      state.pressBlocked = true;
+      draw();
+      present('ALERTA DO SISTEMA · PRENSA 04', 'ERRO NO BANCO DE DADOS: a OS-048 mostra três serviços concluídos, mas a operadora confirma apenas uma lubrificação. O registro está inconsistente, então o sistema bloqueou a prensa.', [
+        { label: 'Chamar o chefe de turno', run: showSupervisorBriefing }
+      ]);
+    };
     state.active = true;
     state.finished = false;
     state.dialogOpen = false;
-    state.x = 840;
-    state.y = 600;
+    state.storyOpening = true;
+    state.pressBlocked = false;
+    state.x = 1370;
+    state.y = 340;
     state.cameraX = Math.max(0, Math.min(WORLD_WIDTH - WIDTH, state.x - WIDTH / 2));
     state.cameraY = Math.max(0, Math.min(WORLD_HEIGHT - HEIGHT, state.y - HEIGHT / 2));
     state.found.clear();
@@ -445,7 +468,9 @@
     dialogue.hidden = true;
     startOverlay.hidden = true;
     renderEvidence();
-    present('CHEFE DE TURNO · CASO PR-04', 'A prensa 04 foi parada após um ciclo irregular. A OS-048 afirma que três serviços foram concluídos; a operadora relata outra coisa. Investigue primeiro. Não religue a máquina e não apague registros.', [{ label: 'Aceitar o turno', run: closeDialogue }]);
+    present('OPERADOR · PRENSA 04', 'Acabei de lubrificar o eixo. Vou iniciar a prensa e registrar o serviço no sistema.', [
+      { label: 'Iniciar ciclo', run: showDatabaseAlert }
+    ]);
     canvas.focus();
   }
 
