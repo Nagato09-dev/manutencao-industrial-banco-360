@@ -227,8 +227,12 @@ body.quiz-mode .progress-track{display:none!important}
 .factory-choices button:hover,.factory-choices button:focus-visible,.factory-controls button:hover,.factory-controls button:focus-visible{outline:2px solid #f0cf6d;outline-offset:2px;background:#354d52}
 .factory-choices button.wrong{border-color:#cf7567;background:#522f30}
 .factory-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 0;color:#aeb9b9;font:11px/1.5 var(--mono)}
-.factory-move{display:flex;gap:6px}
-.factory-move button{min-width:44px;font-size:18px}
+.factory-move{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,36px);gap:3px}
+.factory-move button{min-width:42px;min-height:34px;padding:3px;font-size:18px;touch-action:none}
+.factory-move button:nth-child(1){grid-column:2;grid-row:1}
+.factory-move button:nth-child(2){grid-column:1;grid-row:2}
+.factory-move button:nth-child(3){grid-column:2;grid-row:2}
+.factory-move button:nth-child(4){grid-column:3;grid-row:2}
 .factory-controls .factory-interact{border-color:#d9bd62;color:#f0d887}
 .factory-controls .factory-reset{margin-left:auto}
 .factory-controls span{flex:1 1 240px;text-align:right}
@@ -248,7 +252,6 @@ body.quiz-mode .progress-track{display:none!important}
   .factory-controls span{text-align:left}
   .factory-controls .factory-reset{margin-left:0}
 }
-.factory-version{display:inline-block;margin-left:8px;padding:3px 6px;border:1px solid #94794a;color:#e7c76e;font:9px var(--mono);letter-spacing:.7px;vertical-align:middle}
 .factory-brief{display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,1.6fr);gap:10px;margin:0 0 12px}
 .factory-objective,.factory-journal{min-height:62px;padding:10px 13px;border:1px solid #3b5359;background:#14262e}
 .factory-objective{border-left:3px solid #d2ad55}
