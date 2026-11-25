@@ -6,7 +6,9 @@
 
 # Manutenção Industrial · Banco de Dados · SENAI
 
-**Apresentação web interativa do Grupo Vingadores (SENAI)** sobre modelagem de banco de dados aplicada à manutenção industrial. O projeto reúne 21 slides originais, preservando textos, números, diagramas, cores e composição visual do material.
+## Sobre o projeto
+
+Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em 21 slides originais.
 
 - **Acessar a apresentação:** [gabrielaraujo-eng.github.io/manutencao-industrial-banco-360](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/)
 - **Conteúdo:** fundamentos de banco de dados, modelagem relacional, dicionário de dados e exemplos SQL aplicados à manutenção industrial.
