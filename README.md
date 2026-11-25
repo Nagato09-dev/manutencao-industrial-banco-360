@@ -21,7 +21,7 @@ Acesse `http://localhost:8000`.
 
 ## GitHub Pages
 
-O workflow em `.github/workflows/deploy.yml` publica automaticamente a raiz do repositório no GitHub Pages a cada envio para `main`. A primeira execução configura o Pages como GitHub Actions; confira o andamento em **Actions** e a URL em **Settings → Pages**.
+O GitHub Pages está ativo e publica a raiz da branch `main`. O workflow em `.github/workflows/deploy.yml` também executa o empacotamento e deploy pelo GitHub Actions a cada push para `main`; confira as execuções em **Actions** e a URL em **Settings → Pages**.
 
 URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/>
 
