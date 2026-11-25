@@ -15,6 +15,16 @@ Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como con
 - **Formato:** visualizador responsivo com navegação por teclado, botões, lista de slides, tela cheia e gesto de deslizar no celular.
 - **Tecnologias:** HTML, CSS e JavaScript; os slides são exibidos como imagens PNG renderizadas do PDF original.
 
+## Acesso pelo celular
+
+Escaneie o QR Code para abrir a apresentação:
+
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
+    <img src="assets/presentation-qr.svg" alt="QR Code para acessar a apresentação do Grupo Vingadores" width="220" />
+  </a>
+</p>
+
 ## Navegação
 
 - Setas ← →, Page Up / Page Down, Espaço, Home e End para navegar.
@@ -50,6 +60,7 @@ assets/slides/slide-01.png … slide-21.png
 assets/group-jojo.mp4          vídeo curto em paisagem para o painel do grupo
 assets/banner-industrial.jpg  arte auxiliar criada para a identidade do site
 assets/menu-cover.png         captura do menu inicial para README e compartilhamento
+assets/presentation-qr.svg    QR Code para abrir a apresentação
 favicon-circle-256.png        favicon circular com dado e letra G
 site.webmanifest              tema e nome curto
 404.html                      fallback para endereços inexistentes
