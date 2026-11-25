@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/sitemap.xml
