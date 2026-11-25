@@ -86,3 +86,17 @@ body.video-mode .video-panel:not([hidden]){display:flex}
 
 .video-cast{max-width:820px;margin:9px auto 0;color:#aeb5bb;font:10px/1.8 var(--mono);letter-spacing:.15px}
 @media(max-width:700px){.video-cast{font-size:8px;line-height:1.7}}
+
+
+/* Menu simplificado: nome do grupo em destaque, sem imagem de fundo. */
+.welcome-screen:before{display:none!important}
+.welcome-screen{background:#101c25}
+.welcome-grid{display:flex;justify-content:center;width:min(100%,1200px)}
+.welcome-copy{width:100%;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.welcome-copy h1{font-size:clamp(72px,13vw,174px);line-height:.86;letter-spacing:-.085em}
+.welcome-copy h1 em{color:#c5ccd1}
+.welcome-actions{justify-content:center;gap:14px;margin-top:42px}
+.welcome-button{min-width:162px;min-height:54px}
+.welcome-start{min-width:174px}
+.welcome-video{min-width:158px}
+@media(max-width:650px){.welcome-screen{padding:24px}.welcome-grid{width:100%}.welcome-copy h1{font-size:clamp(54px,15vw,96px)}.welcome-actions{gap:10px;margin-top:30px}.welcome-button{min-height:48px}.welcome-start{min-width:145px}.welcome-video{min-width:132px}}
