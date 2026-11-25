@@ -31,7 +31,7 @@ URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industria
 - Título, descrição, keywords, canonical, robots, Open Graph, Twitter Card e JSON-LD (`LearningResource`).
 - A capa original (slide 1) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
 - `sitemap.xml` e `robots.txt` com URLs absolutas alinhadas ao domínio Pages.
-- Favicon neutro, tema do navegador e página `404.html` com `noindex`.
+- Favicon com dado e letra G, tema do navegador e página `404.html` com `noindex`.
 
 Se o repositório, o usuário ou o domínio forem alterados, atualize o canonical e as URLs de Open Graph em `index.html`, `robots.txt`, `sitemap.xml` e neste README.
 
@@ -44,7 +44,7 @@ script.js                     controles e navegação da apresentação
 assets/slides/slide-01.png … slide-21.png
                                páginas originais renderizadas a partir do PDF
 assets/banner-industrial.jpg  arte auxiliar criada para a identidade do site
-favicon.svg                   favicon neutro
+favicon-256.png               favicon com dado e letra G
 site.webmanifest              tema e nome curto
 404.html                      fallback para endereços inexistentes
 robots.txt · sitemap.xml      descoberta e rastreamento
