@@ -1,0 +1,15 @@
+  <section class="video-panel factory-panel" id="factoryPanel" aria-labelledby="factoryTitle" hidden>
+    <button class="video-back" id="factoryBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="factory-shell">
+      <div class="factory-heading"><div><p class="menu-kicker"><span aria-hidden="true"></span>AVENTURA PIXEL ART</p><h2 id="factoryTitle">Turno em Alerta</h2></div><p id="factoryStatus" class="factory-status">0/5 etapas · objetivo: investigar os registros e parar com segurança</p></div>
+      <div class="factory-game-frame">
+        <canvas id="factoryCanvas" width="960" height="540" tabindex="0" role="img" aria-label="Jogo lateral em pixel art dentro de uma fábrica. Use as setas para andar e E para interagir."></canvas>
+        <div class="factory-prompt" id="factoryPrompt">Comece o turno</div>
+        <div class="factory-dialogue" id="factoryDialogue" hidden role="dialog" aria-modal="true" aria-labelledby="factorySpeaker">
+          <p id="factorySpeaker" class="factory-speaker"></p><p id="factoryText" class="factory-text"></p><div id="factoryChoices" class="factory-choices"></div>
+        </div>
+        <div class="factory-start"><button class="quiz-next-button" id="factoryStart" type="button">Começar o turno</button></div>
+      </div>
+      <div class="factory-controls"><div class="factory-move"><button type="button" data-move="ArrowLeft" aria-label="Andar para a esquerda">←</button><button type="button" data-move="ArrowRight" aria-label="Andar para a direita">→</button></div><button type="button" id="factoryInteract" class="factory-interact">E · Interagir</button><button type="button" id="factoryReset" class="factory-reset">Reiniciar turno</button><span>Setas ou A/D para andar · E para conversar/interagir · Esc fecha diálogo</span></div>
+    </div>
+  </section>

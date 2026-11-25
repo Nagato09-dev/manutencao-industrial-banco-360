@@ -86,7 +86,11 @@
   <section class="video-panel factory-panel" id="factoryPanel" aria-labelledby="factoryTitle" hidden>
     <button class="video-back" id="factoryBackButton" type="button">← <span>Voltar para Outros</span></button>
     <div class="factory-shell">
-      <div class="factory-heading"><div><p class="menu-kicker"><span aria-hidden="true"></span>AVENTURA PIXEL ART</p><h2 id="factoryTitle">Turno em Alerta</h2></div><p id="factoryStatus" class="factory-status">0/5 etapas · objetivo: investigar os registros e parar com segurança</p></div>
+      <div class="factory-heading"><div><p class="menu-kicker"><span aria-hidden="true"></span>AVENTURA PIXEL ART <span class="factory-version">VERSÃO 2</span></p><h2 id="factoryTitle">Turno em Alerta</h2></div><p id="factoryStatus" class="factory-status">0/4 evidências · 0/4 análises · 0 tentativa(s) refeita(s)</p></div>
+      <div class="factory-brief">
+        <div class="factory-objective"><p class="factory-section-label">CASO PR-04 · OBJETIVO ATUAL</p><p id="factoryObjective">Investigue os registros antes de concluir o que aconteceu.</p></div>
+        <aside class="factory-journal" aria-label="Diário de evidências encontradas"><p class="factory-section-label">DIÁRIO DE EVIDÊNCIAS</p><div id="factoryEvidenceList" aria-live="polite"></div></aside>
+      </div>
       <div class="factory-game-frame">
         <canvas id="factoryCanvas" width="960" height="540" tabindex="0" role="img" aria-label="Jogo lateral em pixel art dentro de uma fábrica. Use as setas para andar e E para interagir."></canvas>
         <div class="factory-prompt" id="factoryPrompt">Comece o turno</div>
