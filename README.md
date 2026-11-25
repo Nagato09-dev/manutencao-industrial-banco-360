@@ -1,6 +1,17 @@
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
+    <img src="assets/slides/slide-01.png" alt="Primeiro slide da apresentação sobre Manutenção Industrial e Banco de Dados do SENAI" width="100%" />
+  </a>
+</p>
+
 # Manutenção Industrial · Banco de Dados · SENAI
 
-Visualizador web interativo da apresentação do SENAI sobre banco de dados para manutenção industrial. O conteúdo dos 21 slides é exibido a partir das próprias páginas originais do PDF, renderizadas em PNG 1920×1080; textos, números, diagramas, cores e composição não foram redesenhados nem reescritos.
+**Apresentação web interativa do Grupo Vingadores (SENAI)** sobre modelagem de banco de dados aplicada à manutenção industrial. O projeto reúne 21 slides originais, preservando textos, números, diagramas, cores e composição visual do material.
+
+- **Acessar a apresentação:** [gabrielaraujo-eng.github.io/manutencao-industrial-banco-360](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/)
+- **Conteúdo:** fundamentos de banco de dados, modelagem relacional, dicionário de dados e exemplos SQL aplicados à manutenção industrial.
+- **Formato:** visualizador responsivo com navegação por teclado, botões, lista de slides, tela cheia e gesto de deslizar no celular.
+- **Tecnologias:** HTML, CSS e JavaScript; os slides são exibidos como imagens PNG renderizadas do PDF original.
 
 ## Navegação
 
