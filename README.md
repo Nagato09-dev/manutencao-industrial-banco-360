@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
-    <img src="assets/slides/slide-01.png" alt="Primeiro slide da apresentação sobre Manutenção Industrial e Banco de Dados do SENAI" width="100%" />
+    <img src="assets/menu-cover.png" alt="Captura do menu inicial do Grupo Vingadores, com os botões Começar e Vídeo" width="100%" />
   </a>
 </p>
 
@@ -41,7 +41,7 @@ URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industria
 - HTML semântico em português e metadados disponíveis no documento inicial.
 - Título, descrição, keywords, canonical, robots, Open Graph, Twitter Card e JSON-LD (`LearningResource`).
 - A página inicial oferece “Começar” para abrir os 21 slides e “Vídeo” para reproduzir a pose do grupo; “Grupo Vingadores” e os personagens associados aparecem abaixo do clipe. Os slides continuam intactos.
-- A capa original (slide 1) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
+- A captura do menu inicial (`assets/menu-cover.png`) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
 - `sitemap.xml` e `robots.txt` com URLs absolutas alinhadas ao domínio Pages.
 - Favicon circular com dado e letra G, tema do navegador e página `404.html` com `noindex`.
 
@@ -57,6 +57,7 @@ assets/slides/slide-01.png … slide-21.png
                                páginas originais renderizadas a partir do PDF
 assets/group-jojo.mp4          vídeo curto em paisagem para o painel do grupo
 assets/banner-industrial.jpg  arte auxiliar criada para a identidade do site
+assets/menu-cover.png         captura do menu inicial para README e compartilhamento
 favicon-circle-256.png        favicon circular com dado e letra G
 site.webmanifest              tema e nome curto
 404.html                      fallback para endereços inexistentes
