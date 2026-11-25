@@ -21,7 +21,7 @@ Acesse `http://localhost:8000`.
 
 ## GitHub Pages
 
-O GitHub Pages está ativo e publica a raiz da branch `main`. O workflow em `.github/workflows/deploy.yml` também executa o empacotamento e deploy pelo GitHub Actions a cada push para `main`; confira as execuções em **Actions** e a URL em **Settings → Pages**.
+O GitHub Pages está ativo e publica automaticamente a raiz da branch `main` a cada push. O site e o endereço estão em **Settings → Pages**.
 
 URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/>
 
@@ -41,12 +41,11 @@ Se o repositório, o usuário ou o domínio forem alterados, atualize o canonica
 index.html                 conteúdo e metadados SEO dos 21 slides
 styles.css                 identidade visual responsiva e acessível
 script.js                  controles e navegação da apresentação
-assets/banner-industrial.png  arte original de capa/social
+assets/banner-industrial.jpg  arte original de capa/social
 favicon.svg                favicon vetorial
 site.webmanifest           tema e nome curto
 404.html                   fallback para endereços inexistentes
 robots.txt · sitemap.xml   descoberta e rastreamento
-.github/workflows/         publicação automática no GitHub Pages
 ```
 
 Conteúdo adaptado do PDF fornecido pelo usuário. Exemplos e valores SQL são dados ilustrativos transcritos do material.
