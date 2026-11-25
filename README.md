@@ -40,7 +40,7 @@ O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pon
 
 ### Jogo “Turno em Alerta”
 
-A versão ativa é a **2.0 investigativa**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. A fábrica agora é vista de cima, com setores conectados — escritório, linha de produção, arquivo de manutenção e sala de dados — e movimento livre em quatro direções. O operador reúne quatro evidências (OS-048, relato da operadora, livro de manutenção e etiqueta da prensa) e cruza as pistas em quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`. As alternativas são embaralhadas, a investigação registra tentativas refeitas e a decisão final produz consequências distintas; é possível começar de novo. Use as setas ou W/A/S/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. A versão 1.0 está preservada em `versoes-antigas/1.0/`; o código ativo segue estático e compatível com GitHub Pages.
+A versão ativa é a **2.1**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. A fábrica é vista de cima, com setores conectados — escritório, linha de produção, arquivo de manutenção e sala de dados — e movimento livre em quatro direções. O operador reúne quatro evidências (OS-048, relato da operadora, livro de manutenção e etiqueta da prensa) e cruza as pistas em quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`. As alternativas são embaralhadas, a investigação registra tentativas refeitas e a decisão final produz consequências distintas; é possível começar de novo. Use as setas ou W/A/S/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. As versões 1.0 e 2.0 estão preservadas em `versoes-antigas/`; o código ativo segue estático e compatível com GitHub Pages. A identificação de versão permanece apenas na documentação, não na interface do jogo.
 
 ## GitHub Pages
 
@@ -68,6 +68,7 @@ script.js                     navegação da apresentação, vídeo, quiz e inte
 factory-game.js               lógica independente do jogo em Canvas, diálogos e desafios
 versoes-antigas/README.md            índice das versões arquivadas do jogo
 versoes-antigas/1.0/               código, interface, estilos e nota da versão 1.0 (origem: commit bbb0788)
+versoes-antigas/2.0/               arquivos de aplicação e nota da versão 2.0 (origem: commit 55f89dd)
 assets/slides/slide-01.png … slide-21.png
                                páginas originais renderizadas a partir do PDF
 assets/group-jojo.mp4          vídeo curto em paisagem para o painel do grupo

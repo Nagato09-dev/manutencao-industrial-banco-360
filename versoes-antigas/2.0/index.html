@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c25">
+  <meta name="description" content="Apresentação original de 21 slides sobre banco de dados e manutenção industrial. Consulte os diagramas, exemplos SQL e conceitos exatamente como no material do SENAI.">
+  <meta name="keywords" content="banco de dados, manutenção industrial, modelagem de dados, normalização 3FN, SQL, SENAI">
+  <meta name="author" content="Grupo Vingadores — SENAI">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
+  <link rel="icon" href="./favicon-circle-256.png" type="image/png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preload" as="image" href="./assets/slides/slide-01.png" fetchpriority="high">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Banco de Dados · SENAI">
+  <meta property="og:title" content="Manutenção Industrial — Banco de Dados | SENAI">
+  <meta property="og:description" content="Os 21 slides originais da apresentação sobre banco de dados para manutenção industrial, sem alterações no conteúdo.">
+  <meta property="og:url" content="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
+  <meta property="og:image" content="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/assets/menu-cover.png">
+  <meta property="og:image:alt" content="Captura do menu inicial do Grupo Vingadores, com os botões Começar e Vídeo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manutenção Industrial — Banco de Dados | SENAI">
+  <meta name="twitter:description" content="Os 21 slides originais da apresentação, com conteúdo visual preservado do PDF.">
+  <meta name="twitter:image" content="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/assets/menu-cover.png">
+  <title>Manutenção Industrial — Banco de Dados | SENAI</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LearningResource","name":"Manutenção Industrial — Banco de Dados · SENAI","description":"Apresentação original do SENAI sobre modelagem de banco de dados para manutenção industrial.","inLanguage":"pt-BR","educationalLevel":"Técnico","learningResourceType":"Apresentação de slides","creator":{"@type":"Organization","name":"Grupo Vingadores · SENAI"},"keywords":["Banco de Dados","Manutenção Industrial","SQL","Modelagem relacional","Normalização"]}
+  </script>
+</head>
+<body class="welcome-mode">
+  <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+    <div class="welcome-grid">
+      <div class="welcome-copy">
+        <h1 id="welcomeTitle">Grupo<br><em>Vingadores</em></h1>
+        <div class="welcome-actions">
+          <button class="welcome-button welcome-start" id="startPresentationButton" type="button">Começar <span aria-hidden="true">→</span></button>
+          <button class="welcome-button welcome-others" id="othersButton" type="button">Outros <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="video-panel" id="videoPanel" aria-labelledby="videoTitle" hidden>
+    <button class="video-back" id="videoBackButton" type="button">← <span>Voltar ao menu</span></button>
+    <div class="video-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>VÍDEO DO GRUPO</p>
+      <h2 id="videoTitle">Pose de equipe</h2>
+      <div class="video-frame">
+        <div class="video-placeholder" id="videoPlaceholder" role="status" hidden>
+          <span class="play-mark" aria-hidden="true">▶</span>
+          <p>Não foi possível carregar o vídeo</p>
+          <small>Tente novamente mais tarde</small>
+        </div>
+        <video id="groupVideo" src="./assets/group-jojo.mp4" controls playsinline muted loop preload="metadata" aria-label="Quatro personagens de JoJo em uma pose dramática de equipe">Seu navegador não suporta a reprodução deste vídeo.</video>
+      </div>
+      <p class="video-group-name">Grupo Vingadores <span>· SENAI</span></p>
+      <p class="video-cast">Gabriel · Yoshikage Kira &nbsp;|&nbsp; Jaco · Diavolo &nbsp;|&nbsp; Davi · Jotaro &nbsp;|&nbsp; Jhon · Koichi Hirose</p>
+    </div>
+  </section>
+  <section class="video-panel" id="othersPanel" aria-labelledby="othersTitle" hidden>
+    <button class="video-back" id="othersBackButton" type="button">← <span>Voltar ao menu</span></button>
+    <div class="video-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>OUTROS RECURSOS</p>
+      <h2 id="othersTitle">Escolha uma opção</h2>
+      <div class="other-options" aria-label="Outros recursos">
+        <button class="other-option" id="videoOption" type="button">
+          <span class="other-option-icon" aria-hidden="true">▶</span>
+          <span class="other-option-copy"><strong>Vídeo</strong><small>Veja a pose do grupo</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="other-option" id="quizOption" type="button">
+          <span class="other-option-icon quiz-option-icon" aria-hidden="true">?</span>
+          <span class="other-option-copy"><strong>Quiz de revisão</strong><small>6 perguntas rápidas sobre o conteúdo</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="other-option" id="factoryOption" type="button">
+          <span class="other-option-icon factory-option-icon" aria-hidden="true">▦</span>
+          <span class="other-option-copy"><strong>Turno em Alerta</strong><small>Explore a fábrica e investigue os registros</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="video-panel factory-panel" id="factoryPanel" aria-labelledby="factoryTitle" hidden>
+    <button class="video-back" id="factoryBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="factory-shell">
+      <div class="factory-heading"><div><p class="menu-kicker"><span aria-hidden="true"></span>AVENTURA PIXEL ART <span class="factory-version">VERSÃO 2</span></p><h2 id="factoryTitle">Turno em Alerta</h2></div><p id="factoryStatus" class="factory-status">0/4 evidências · 0/4 análises · 0 tentativa(s) refeita(s)</p></div>
+      <div class="factory-brief">
+        <div class="factory-objective"><p class="factory-section-label">CASO PR-04 · OBJETIVO ATUAL</p><p id="factoryObjective">Investigue os registros antes de concluir o que aconteceu.</p></div>
+        <aside class="factory-journal" aria-label="Diário de evidências encontradas"><p class="factory-section-label">DIÁRIO DE EVIDÊNCIAS</p><div id="factoryEvidenceList" aria-live="polite"></div></aside>
+      </div>
+      <div class="factory-game-frame">
+        <canvas id="factoryCanvas" width="960" height="540" tabindex="0" role="img" aria-label="Jogo lateral em pixel art dentro de uma fábrica. Use as setas para andar e E para interagir."></canvas>
+        <div class="factory-prompt" id="factoryPrompt">Comece o turno</div>
+        <div class="factory-dialogue" id="factoryDialogue" hidden role="dialog" aria-modal="true" aria-labelledby="factorySpeaker">
+          <p id="factorySpeaker" class="factory-speaker"></p><p id="factoryText" class="factory-text"></p><div id="factoryChoices" class="factory-choices"></div>
+        </div>
+        <div class="factory-start"><button class="quiz-next-button" id="factoryStart" type="button">Começar o turno</button></div>
+      </div>
+      <div class="factory-controls"><div class="factory-move"><button type="button" data-move="ArrowLeft" aria-label="Andar para a esquerda">←</button><button type="button" data-move="ArrowRight" aria-label="Andar para a direita">→</button></div><button type="button" id="factoryInteract" class="factory-interact">E · Interagir</button><button type="button" id="factoryReset" class="factory-reset">Reiniciar turno</button><span>Setas ou A/D para andar · E para conversar/interagir · Esc fecha diálogo</span></div>
+    </div>
+  </section>
+  <section class="video-panel quiz-panel" id="quizPanel" aria-labelledby="quizTitle" hidden>
+    <button class="video-back" id="quizBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="quiz-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>QUIZ DE REVISÃO</p>
+      <h2 id="quizTitle">Vamos revisar os conceitos?</h2>
+      <p class="quiz-intro">Responda às 6 perguntas sobre os temas da apresentação.</p>
+      <div class="quiz-progress" id="quizProgress">
+        <span id="quizProgressLabel">Pergunta 1 de 6</span>
+        <span id="quizScoreLabel">Acertos: 0</span>
+      </div>
+      <div class="quiz-progress-track" id="quizProgressTrack" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1">
+        <div id="quizProgressBar"></div>
+      </div>
+      <div class="quiz-question-card" id="quizQuestionCard">
+        <h3 id="quizQuestion" tabindex="-1"></h3>
+        <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden></p>
+      </div>
+      <button class="quiz-next-button" id="quizNextButton" type="button" disabled>Escolha uma alternativa</button>
+      <div class="quiz-result" id="quizResult" aria-live="polite" hidden>
+        <p class="menu-kicker"><span aria-hidden="true"></span>RESULTADO</p>
+        <h3 id="quizResultTitle"></h3>
+        <p id="quizResultMessage"></p>
+        <button class="quiz-next-button" id="quizRestartButton" type="button">Refazer quiz</button>
+      </div>
+    </div>
+  </section>
+  <a class="skip-link" href="#deck">Pular para a apresentação</a>
+  <header class="topbar" aria-label="Controles da apresentação">
+    <a class="brand" id="restartLink" href="#inicio" aria-label="Voltar à capa da apresentação"><span class="brand-name">Banco de Dados · SENAI</span></a>
+    <div class="top-actions"><span class="deck-label">MANUTENÇÃO INDUSTRIAL</span><button class="icon-button" id="menuButton" type="button">Menu</button><button class="icon-button" id="overviewButton" aria-label="Abrir lista de slides" title="Abrir lista de slides (O)">Slides</button><button class="icon-button" id="fullscreenButton" aria-label="Entrar em tela cheia" title="Tela cheia (F)">Tela cheia</button></div>
+  </header>
+  <main id="deck" class="deck" aria-label="Apresentação original Manutenção Industrial — Banco de Dados · SENAI">
+    <h1 class="visually-hidden">Manutenção Industrial — Banco de Dados · SENAI</h1>
+    <p class="visually-hidden">Visualizador dos 21 slides originais do PDF enviado. Cada página é exibida na íntegra, sem reescrever, resumir ou redesenhar seus textos, diagramas e exemplos.</p>
+    <div class="slide-counter" aria-live="polite"><span id="currentSlide">01</span><span class="counter-divider">/</span><span id="totalSlides">21</span></div>
+    <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
+    <div class="slides" id="slides">
+      <section class="slide image-slide active" id="inicio" data-title="Manutenção Industrial" aria-label="Slide original 1 de 21: Manutenção Industrial">
+        <img class="original-slide-image" src="./assets/slides/slide-01.png" width="1920" height="1080" alt="Slide original 1 de 21 — Manutenção Industrial. Página completa do PDF, sem alterações." fetchpriority="high" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Cenário e problema" aria-label="Slide original 2 de 21: Cenário e problema">
+        <img class="original-slide-image" src="./assets/slides/slide-02.png" width="1920" height="1080" alt="Slide original 2 de 21 — Cenário e problema. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Erros encontrados" aria-label="Slide original 3 de 21: Erros encontrados">
+        <img class="original-slide-image" src="./assets/slides/slide-03.png" width="1920" height="1080" alt="Slide original 3 de 21 — Erros encontrados. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Regras de negócio" aria-label="Slide original 4 de 21: Regras de negócio">
+        <img class="original-slide-image" src="./assets/slides/slide-04.png" width="1920" height="1080" alt="Slide original 4 de 21 — Regras de negócio. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="MER (modelo conceitual)" aria-label="Slide original 5 de 21: MER (modelo conceitual)">
+        <img class="original-slide-image" src="./assets/slides/slide-05.png" width="1920" height="1080" alt="Slide original 5 de 21 — MER (modelo conceitual). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="DER (modelo lógico)" aria-label="Slide original 6 de 21: DER (modelo lógico)">
+        <img class="original-slide-image" src="./assets/slides/slide-06.png" width="1920" height="1080" alt="Slide original 6 de 21 — DER (modelo lógico). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Dicionário de Dados (1/3)" aria-label="Slide original 7 de 21: Dicionário de Dados (1/3)">
+        <img class="original-slide-image" src="./assets/slides/slide-07.png" width="1920" height="1080" alt="Slide original 7 de 21 — Dicionário de Dados (1/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Dicionário de Dados (2/3)" aria-label="Slide original 8 de 21: Dicionário de Dados (2/3)">
+        <img class="original-slide-image" src="./assets/slides/slide-08.png" width="1920" height="1080" alt="Slide original 8 de 21 — Dicionário de Dados (2/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Dicionário de Dados (3/3)" aria-label="Slide original 9 de 21: Dicionário de Dados (3/3)">
+        <img class="original-slide-image" src="./assets/slides/slide-09.png" width="1920" height="1080" alt="Slide original 9 de 21 — Dicionário de Dados (3/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="DQL (1/3): manutenções realizadas" aria-label="Slide original 10 de 21: DQL (1/3): manutenções realizadas">
+        <img class="original-slide-image" src="./assets/slides/slide-10.png" width="1920" height="1080" alt="Slide original 10 de 21 — DQL (1/3): manutenções realizadas. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="DQL (2/3): ordens em aberto" aria-label="Slide original 11 de 21: DQL (2/3): ordens em aberto">
+        <img class="original-slide-image" src="./assets/slides/slide-11.png" width="1920" height="1080" alt="Slide original 11 de 21 — DQL (2/3): ordens em aberto. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="DQL (3/3): custo por máquina" aria-label="Slide original 12 de 21: DQL (3/3): custo por máquina">
+        <img class="original-slide-image" src="./assets/slides/slide-12.png" width="1920" height="1080" alt="Slide original 12 de 21 — DQL (3/3): custo por máquina. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="TCL: transação" aria-label="Slide original 13 de 21: TCL: transação">
+        <img class="original-slide-image" src="./assets/slides/slide-13.png" width="1920" height="1080" alt="Slide original 13 de 21 — TCL: transação. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Normalização: 1FN" aria-label="Slide original 14 de 21: Normalização: 1FN">
+        <img class="original-slide-image" src="./assets/slides/slide-14.png" width="1920" height="1080" alt="Slide original 14 de 21 — Normalização: 1FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Normalização: 2FN" aria-label="Slide original 15 de 21: Normalização: 2FN">
+        <img class="original-slide-image" src="./assets/slides/slide-15.png" width="1920" height="1080" alt="Slide original 15 de 21 — Normalização: 2FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Normalização: 3FN" aria-label="Slide original 16 de 21: Normalização: 3FN">
+        <img class="original-slide-image" src="./assets/slides/slide-16.png" width="1920" height="1080" alt="Slide original 16 de 21 — Normalização: 3FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="INDEX (1/3): status e prioridade" aria-label="Slide original 17 de 21: INDEX (1/3): status e prioridade">
+        <img class="original-slide-image" src="./assets/slides/slide-17.png" width="1920" height="1080" alt="Slide original 17 de 21 — INDEX (1/3): status e prioridade. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="INDEX (2/3): faixa de datas" aria-label="Slide original 18 de 21: INDEX (2/3): faixa de datas">
+        <img class="original-slide-image" src="./assets/slides/slide-18.png" width="1920" height="1080" alt="Slide original 18 de 21 — INDEX (2/3): faixa de datas. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="INDEX (3/3): custo por máquina" aria-label="Slide original 19 de 21: INDEX (3/3): custo por máquina">
+        <img class="original-slide-image" src="./assets/slides/slide-19.png" width="1920" height="1080" alt="Slide original 19 de 21 — INDEX (3/3): custo por máquina. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="Conclusão" aria-label="Slide original 20 de 21: Conclusão">
+        <img class="original-slide-image" src="./assets/slides/slide-20.png" width="1920" height="1080" alt="Slide original 20 de 21 — Conclusão. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="COMMIT;" aria-label="Slide original 21 de 21: encerramento COMMIT">
+        <img class="original-slide-image" src="./assets/slides/slide-21.png" width="1920" height="1080" alt="Slide original 21 de 21 — encerramento COMMIT. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+    </div>
+  </main>
+  <nav class="deck-controls" aria-label="Navegação entre slides"><button id="prevButton" class="nav-button" aria-label="Slide anterior">← <span>ANTERIOR</span></button><div class="dot-nav" id="dotNav" aria-label="Selecionar slide"></div><button id="nextButton" class="nav-button next-nav" aria-label="Próximo slide"><span>PRÓXIMO</span> →</button></nav>
+  <div class="overview" id="overview" aria-hidden="true"><div class="overview-header"><h2>Ir para slide</h2><button class="icon-button" id="closeOverview" aria-label="Fechar lista de slides">Fechar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
+  <noscript><style>html,body{height:auto;min-height:100%;overflow:auto!important}.welcome-screen,.video-panel{display:none!important}.welcome-mode .deck{display:block!important}.slide{display:flex!important;position:relative;min-height:90vh}.slides{height:auto}.deck{position:relative;inset:auto;overflow:visible;padding-top:var(--bar)}.slide-counter,.progress-track,.deck-controls,.topbar{display:none!important}.original-slide-image{width:100%;height:auto}.visually-hidden{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style><div class="noscript-note">JavaScript está desativado: os slides originais estão disponíveis em sequência para leitura.</div></noscript>
+  <script src="./factory-game.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
