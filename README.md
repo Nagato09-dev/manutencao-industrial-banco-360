@@ -53,3 +53,8 @@ robots.txt · sitemap.xml      descoberta e rastreamento
 ```
 
 A interface do site e seus controles ficam fora da área original dos slides. A imagem de cada página é encaixada por inteiro, sem corte, com proporção preservada.
+
+
+## Vídeo do grupo
+
+[▶ Assistir ao vídeo do Grupo Vingadores](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/assets/group-jojo.mp4)
