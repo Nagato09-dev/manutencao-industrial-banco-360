@@ -15,40 +15,40 @@
 
   const WIDTH = canvas.width;
   const HEIGHT = canvas.height;
-  const FLOOR = 424;
-  const WORLD = 2720;
+  const WORLD_WIDTH = 1800;
+  const WORLD_HEIGHT = 1200;
   const PLAYER_SPEED = 230;
   const DISTANCE = 82;
 
   const evidence = [
     {
-      id: 'order', x: 390, name: 'Ordem de serviço', short: 'OS-048',
+      id: 'order', x: 270, y: 260, name: 'Ordem de serviço', short: 'OS-048',
       text: 'A OS-048 é da prensa 04. No cabeçalho, três serviços aparecem como concluídos às 14:12.'
     },
     {
-      id: 'witness', x: 720, name: 'Relato de Marta', short: 'TESTEMUNHA',
+      id: 'witness', x: 500, y: 300, name: 'Relato de Marta', short: 'TESTEMUNHA',
       text: 'Marta confirma: “Eu só lubrifiquei o eixo. Não troquei rolamento nem sensor neste turno.”'
     },
     {
-      id: 'log', x: 1030, name: 'Livro de manutenção', short: 'LOG 14:12',
+      id: 'log', x: 280, y: 850, name: 'Livro de manutenção', short: 'LOG 14:12',
       text: 'O log tem três linhas para a mesma OS. A coluna servicos contém “lubrificar, trocar rolamento, calibrar sensor”.'
     },
     {
-      id: 'machine', x: 1240, name: 'Etiqueta da prensa', short: 'MÁQUINA 04',
+      id: 'machine', x: 1120, y: 270, name: 'Etiqueta da prensa', short: 'MÁQUINA 04',
       text: 'A placa identifica a prensa como M-04. O relatório impresso mostra o código M-40 em uma linha: há também um erro de digitação.'
     }
   ];
 
   const stations = [
-    { id: 'order', x: 390, kind: 'clipboard', label: 'OS-048', title: 'Ordem de serviço' },
-    { id: 'witness', x: 720, kind: 'worker', label: 'MARTA', title: 'Operadora' },
-    { id: 'log', x: 1030, kind: 'paper', label: 'LIVRO', title: 'Livro de manutenção' },
-    { id: 'machine', x: 1240, kind: 'tag', label: 'M-04', title: 'Etiqueta da prensa' },
-    { id: 'relation', x: 1510, kind: 'terminal', label: 'RELACIONAR', title: 'Mapa de ordens' },
-    { id: 'normalization', x: 1810, kind: 'bench', label: '1FN', title: 'Bancada de dados' },
-    { id: 'join', x: 2120, kind: 'monitor', label: 'CONSULTA', title: 'Terminal de consulta' },
-    { id: 'transaction', x: 2320, kind: 'terminal', label: 'TCL', title: 'Console de transação' },
-    { id: 'safety', x: 2520, kind: 'press', label: 'PRENSA 04', title: 'Painel de segurança' }
+    { id: 'order', x: 270, y: 260, kind: 'clipboard', label: 'OS-048', title: 'Ordem de serviço' },
+    { id: 'witness', x: 500, y: 300, kind: 'worker', label: 'MARTA', title: 'Operadora' },
+    { id: 'log', x: 280, y: 850, kind: 'paper', label: 'LIVRO', title: 'Livro de manutenção' },
+    { id: 'machine', x: 1120, y: 270, kind: 'tag', label: 'M-04', title: 'Etiqueta da prensa' },
+    { id: 'relation', x: 1110, y: 820, kind: 'terminal', label: 'RELACIONAR', title: 'Mapa de ordens' },
+    { id: 'normalization', x: 1310, y: 820, kind: 'bench', label: '1FN', title: 'Bancada de dados' },
+    { id: 'join', x: 1500, y: 820, kind: 'monitor', label: 'CONSULTA', title: 'Terminal de consulta' },
+    { id: 'transaction', x: 1600, y: 940, kind: 'terminal', label: 'TCL', title: 'Console de transação' },
+    { id: 'safety', x: 1480, y: 340, kind: 'press', label: 'PRENSA 04', title: 'Painel de segurança' }
   ];
 
   const puzzles = {
@@ -102,8 +102,10 @@
     active: false,
     finished: false,
     dialogOpen: false,
-    x: 90,
-    camera: 0,
+    x: 840,
+    y: 600,
+    cameraX: 0,
+    cameraY: 0,
     lastFrame: 0,
     keys: Object.create(null),
     found: new Set(),
@@ -125,151 +127,121 @@
     ctx.fillText(text, Math.round(x), Math.round(y));
   }
 
-  function drawSky() {
-    rect(0, 0, WIDTH, HEIGHT, '#172832');
-    rect(0, 0, WIDTH, 118, '#1b2931');
-    // Factory windows, roof beams, and warning lights.
-    for (let i = 0; i < 8; i += 1) {
-      const x = i * 145 - (state.camera * 0.16) % 145;
-      rect(x + 7, 36, 100, 72, '#28404a');
-      rect(x + 12, 41, 90, 61, i % 2 ? '#b58c4c' : '#76908a');
-      rect(x + 53, 41, 5, 61, '#263640');
-      rect(x + 7, 67, 100, 5, '#263640');
-      rect(x - 7, 119, 9, 195, '#394b53');
-    }
-    rect(0, 121, WIDTH, 10, '#82908a');
-    rect(0, 304, WIDTH, 10, '#52656b');
-    rect(0, 314, WIDTH, 8, '#87928a');
-    // Distinct zones make progress through the factory legible.
-    const zones = [
-      { x: 0, name: 'LINHA 4 · RELATOS', color: '#3b6a67' },
-      { x: 820, name: 'ARQUIVO · EVIDÊNCIAS', color: '#778c69' },
-      { x: 1570, name: 'SALA DE DADOS', color: '#927547' },
-      { x: 2220, name: 'PRENSA 04 · ACESSO CONTROLADO', color: '#a65347' }
-    ];
-    zones.forEach(zone => {
-      const sx = zone.x - state.camera;
-      if (sx > WIDTH || sx < -500) return;
-      rect(sx, 155, 4, 120, zone.color);
-      textAt(zone.name, sx + 20, 151, '#c4c7b5', 10, 'left');
-    });
-    // Suspended conduit and a slow conveyor with parts.
-    rect(0, 277, WIDTH, 7, '#59676a');
-    rect(0, FLOOR + 2, WIDTH, 12, '#9a8a5d');
-    rect(0, FLOOR + 14, WIDTH, HEIGHT - FLOOR - 14, '#46545b');
-    for (let x = -((state.camera * 0.7) % 56); x < WIDTH; x += 56) {
-      rect(x, FLOOR + 24, 26, 7, '#d1aa4d');
-      rect(x + 26, FLOOR + 24, 27, 7, '#33434a');
-      rect(x + 5, FLOOR + 67, 34, 4, '#657277');
-    }
-    for (let x = 0; x < WORLD; x += 370) {
-      const sx = x - state.camera;
-      if (sx > -30 && sx < WIDTH + 30) {
-        rect(sx, FLOOR + 91, 4, 25, '#77847f');
-        rect(sx - 11, FLOOR + 112, 28, 4, '#77847f');
+  function drawFactoryMap() {
+    rect(0, 0, WIDTH, HEIGHT, '#18262d');
+    for (let y = Math.floor(state.cameraY / 64) * 64; y < state.cameraY + HEIGHT + 64; y += 64) {
+      for (let x = Math.floor(state.cameraX / 64) * 64; x < state.cameraX + WIDTH + 64; x += 64) {
+        const sx = x - state.cameraX;
+        const sy = y - state.cameraY;
+        rect(sx, sy, 62, 62, (x / 64 + y / 64) % 2 ? '#39494d' : '#3d4d50');
+        rect(sx + 5, sy + 5, 2, 2, '#53605f');
       }
     }
+    const zones = [
+      { x: 80, y: 90, w: 590, h: 390, name: 'ESCRITÓRIO DO TURNO', color: '#40565a' },
+      { x: 1040, y: 90, w: 650, h: 390, name: 'LINHA DE PRODUÇÃO · PRENSA 04', color: '#555148' },
+      { x: 80, y: 720, w: 590, h: 390, name: 'ARQUIVO DE MANUTENÇÃO', color: '#475449' },
+      { x: 1040, y: 720, w: 650, h: 390, name: 'SALA DE DADOS', color: '#424e55' },
+      { x: 670, y: 90, w: 370, h: 1020, name: 'CORREDOR CENTRAL', color: '#3b4b50' },
+      { x: 80, y: 480, w: 1610, h: 240, name: 'PASSAGEM INDUSTRIAL', color: '#3b4b50' }
+    ];
+    zones.forEach(zone => {
+      const sx = zone.x - state.cameraX;
+      const sy = zone.y - state.cameraY;
+      rect(sx, sy, zone.w, zone.h, zone.color);
+      rect(sx + 4, sy + 4, zone.w - 8, 3, '#78827a');
+      rect(sx + 4, sy + zone.h - 7, zone.w - 8, 3, '#78827a');
+      textAt(zone.name, sx + 18, sy + 25, '#d4d0b7', 11, 'left');
+    });
+    // Conveyor belts, aisle markings, racks, pallets and safety posts give each sector a distinct floor plan.
+    [145, 365].forEach(y => {
+      const sy = y - state.cameraY;
+      rect(1150 - state.cameraX, sy, 390, 62, '#263638');
+      rect(1150 - state.cameraX, sy + 5, 390, 5, '#b59653');
+      rect(1150 - state.cameraX, sy + 52, 390, 5, '#b59653');
+      for (let x = 1170; x < 1530; x += 34) rect(x - state.cameraX, sy + 22, 18, 18, '#677477');
+    });
+    for (let x = 130; x < 600; x += 115) {
+      rect(x - state.cameraX, 770 - state.cameraY, 72, 22, '#6a5940');
+      rect(x - state.cameraX, 905 - state.cameraY, 72, 22, '#6a5940');
+      for (let row = 0; row < 3; row += 1) rect(x + 8 - state.cameraX, 774 + row * 6 - state.cameraY, 54, 3, '#b69d66');
+    }
+    for (let x = 750; x < 1000; x += 50) {
+      rect(x - state.cameraX, 595 - state.cameraY, 28, 5, '#cfaa4f');
+      rect(x + 28 - state.cameraX, 595 - state.cameraY, 22, 5, '#303d40');
+    }
+    [760, 1000].forEach(x => [180, 430, 760, 1030].forEach(y => {
+      rect(x - state.cameraX, y - state.cameraY, 18, 18, '#c5984b');
+      rect(x + 4 - state.cameraX, y + 4 - state.cameraY, 10, 10, '#e0c36e');
+    }));
+    rect(80 - state.cameraX, 90 - state.cameraY, WORLD_WIDTH - 160, 10, '#202c30');
+    rect(80 - state.cameraX, WORLD_HEIGHT - 100 - state.cameraY, WORLD_WIDTH - 160, 10, '#202c30');
+    rect(80 - state.cameraX, 90 - state.cameraY, 10, WORLD_HEIGHT - 180, '#202c30');
+    rect(WORLD_WIDTH - 90 - state.cameraX, 90 - state.cameraY, 10, WORLD_HEIGHT - 180, '#202c30');
   }
 
   function drawWorker(x, y, npc = false) {
-    const stride = !npc && !state.dialogOpen && (state.keys.ArrowRight || state.keys.d || state.keys.D || state.keys.ArrowLeft || state.keys.a || state.keys.A)
-      ? Math.sin(state.lastFrame * 0.018) * 2 : 0;
-    const shirt = npc ? '#4b9f94' : '#e9b84f';
-    const pants = npc ? '#303d51' : '#273b4c';
-    rect(x - 13, y - 50 + stride, 26, 28, shirt);
-    rect(x - 10, y - 64 + stride, 20, 15, '#dfb78f');
-    rect(x - 12, y - 68 + stride, 24, 7, npc ? '#d8d0be' : '#f2d06c');
-    rect(x - 10, y - 43 + stride, 7, 19, '#f2d06c');
-    rect(x + 3, y - 43 + stride, 7, 19, '#f2d06c');
-    rect(x - 12, y - 23 + stride, 9, 16, pants);
-    rect(x + 3, y - 23 + stride, 9, 16, pants);
-    rect(x - 15, y - 8 + stride, 13, 5, '#17232b');
-    rect(x + 2, y - 8 + stride, 13, 5, '#17232b');
-    rect(x + 4, y - 58 + stride, 3, 3, '#2a2830');
+    const moving = !npc && !state.dialogOpen && Object.values(state.keys).some(Boolean);
+    const bob = moving ? Math.sin(state.lastFrame * 0.025) * 1.5 : 0;
+    rect(x - 12, y + 7, 24, 7, '#202a2a');
+    rect(x - 10, y - 9 + bob, 20, 20, npc ? '#3c9c8b' : '#dfaa3e');
+    rect(x - 8, y - 15 + bob, 16, 12, '#d6b18e');
+    rect(x - 9, y - 18 + bob, 18, 7, npc ? '#d8d4c4' : '#f0d268');
+    rect(x - 13, y - 5 + bob, 5, 12, npc ? '#3c9c8b' : '#dfaa3e');
+    rect(x + 8, y - 5 + bob, 5, 12, npc ? '#3c9c8b' : '#dfaa3e');
+    rect(x - 6, y + 10 + bob, 5, 7, '#273740');
+    rect(x + 2, y + 10 + bob, 5, 7, '#273740');
   }
 
   function drawStation(station) {
-    const x = station.x - state.camera;
-    if (x < -120 || x > WIDTH + 120) return;
+    const x = station.x - state.cameraX;
+    const y = station.y - state.cameraY;
+    if (x < -100 || x > WIDTH + 100 || y < -100 || y > HEIGHT + 100) return;
     const done = state.found.has(station.id) || state.solved.has(station.id);
-    const c = done ? '#87c49a' : '#e8c66b';
+    const c = done ? '#87c49a' : '#f0ce70';
     if (station.kind === 'clipboard') {
-      rect(x - 30, FLOOR - 98, 60, 92, '#a37b48');
-      rect(x - 24, FLOOR - 91, 48, 75, '#e7d9b4');
-      rect(x - 9, FLOOR - 96, 18, 9, '#d1b35c');
-      for (let row = 0; row < 4; row += 1) rect(x - 17, FLOOR - 78 + row * 14, 34, 3, '#718481');
-      rect(x - 17, FLOOR - 23, 20, 6, '#b45043');
+      rect(x - 34, y - 22, 68, 46, '#6d5840'); rect(x - 26, y - 18, 52, 36, '#d8ceb0');
+      rect(x - 5, y - 16, 10, 5, '#c19f50');
+      for (let r = 0; r < 3; r += 1) rect(x - 18, y - 8 + r * 8, 36, 2, '#60716e');
     } else if (station.kind === 'worker') {
-      rect(x - 32, FLOOR - 6, 64, 6, '#304149');
-      drawWorker(x, FLOOR - 3, true);
+      rect(x - 22, y + 16, 44, 6, '#2b3c3d'); drawWorker(x, y, true);
     } else if (station.kind === 'paper') {
-      rect(x - 35, FLOOR - 74, 70, 67, '#d6c79e');
-      rect(x - 28, FLOOR - 68, 56, 8, '#53666a');
-      for (let row = 0; row < 3; row += 1) {
-        rect(x - 25, FLOOR - 49 + row * 14, 50, 3, row === 1 ? '#b65a4c' : '#71827b');
-        rect(x - 25, FLOOR - 42 + row * 14, 29, 3, '#939882');
-      }
+      rect(x - 35, y - 26, 70, 52, '#65553e'); rect(x - 27, y - 19, 54, 38, '#ddd1aa');
+      for (let r = 0; r < 4; r += 1) rect(x - 20, y - 12 + r * 8, 40, 2, r === 2 ? '#b55f4f' : '#77847a');
     } else if (station.kind === 'tag') {
-      rect(x - 44, FLOOR - 68, 88, 61, '#4c5d61');
-      rect(x - 36, FLOOR - 60, 72, 45, '#ead584');
-      textAt('M-04', x, FLOOR - 31, '#283c42', 18);
-      rect(x - 25, FLOOR - 24, 50, 3, '#83918a');
-    } else if (station.kind === 'terminal') {
-      rect(x - 44, FLOOR - 125, 88, 120, '#44575d');
-      rect(x - 36, FLOOR - 115, 72, 63, '#243a42');
-      rect(x - 30, FLOOR - 107, 60, 7, '#84ad8e');
-      rect(x - 30, FLOOR - 92, 41, 4, '#c3aa62');
-      rect(x - 30, FLOOR - 81, 53, 4, '#7c9d91');
-      rect(x - 21, FLOOR - 48, 42, 10, '#63757a');
+      rect(x - 34, y - 28, 68, 56, '#4b5b5a'); rect(x - 25, y - 20, 50, 40, '#e8d581');
+      textAt('M-04', x, y + 5, '#263b40', 16);
+    } else if (station.kind === 'terminal' || station.kind === 'monitor') {
+      rect(x - 30, y - 24, 60, 48, '#576467'); rect(x - 22, y - 18, 44, 30, '#20383c');
+      rect(x - 16, y - 12, 32, 4, '#83b193'); rect(x - 16, y - 3, 24, 3, '#d2ac5c');
+      rect(x - 8, y + 12, 16, 6, '#9ba198');
     } else if (station.kind === 'bench') {
-      rect(x - 58, FLOOR - 72, 116, 13, '#8b744c');
-      rect(x - 48, FLOOR - 59, 9, 53, '#526268');
-      rect(x + 39, FLOOR - 59, 9, 53, '#526268');
-      const colors = ['#78b39a', '#d7b45b', '#b75d4e'];
-      colors.forEach((color, idx) => {
-        rect(x - 38 + idx * 30, FLOOR - 95, 25, 23, color);
-        rect(x - 33 + idx * 30, FLOOR - 87, 15, 4, '#e8e0bd');
-      });
-    } else if (station.kind === 'monitor') {
-      rect(x - 47, FLOOR - 117, 94, 111, '#41545a');
-      rect(x - 39, FLOOR - 108, 78, 65, '#1c3239');
-      for (let row = 0; row < 4; row += 1) {
-        rect(x - 31, FLOOR - 98 + row * 13, 57 - row * 5, 4, row === 2 ? '#dc8d56' : '#8bb29c');
-      }
-      rect(x - 27, FLOOR - 36, 54, 6, '#7d8a7d');
+      rect(x - 38, y - 24, 76, 48, '#7b6848'); rect(x - 31, y - 17, 62, 34, '#aa9160');
+      ['#75aa8d', '#d9b44f', '#b75c4b'].forEach((color, i) => rect(x - 24 + i * 22, y - 8, 16, 16, color));
     } else if (station.kind === 'press') {
-      rect(x - 68, FLOOR - 148, 136, 142, '#58666a');
-      rect(x - 53, FLOOR - 136, 106, 95, '#263a40');
-      rect(x - 43, FLOOR - 129, 86, 17, '#d3ad52');
-      rect(x - 13, FLOOR - 110, 26, 67, state.finished && state.outcome === 'safe' ? '#6eaa83' : '#bd5548');
-      rect(x - 59, FLOOR - 40, 118, 11, '#a9a28a');
-      rect(x - 61, FLOOR - 156, 122, 9, '#bf5147');
-      for (let i = 0; i < 4; i += 1) rect(x - 50 + i * 33, FLOOR - 151, 16, 3, '#edc66e');
+      rect(x - 70, y - 62, 140, 124, '#596568'); rect(x - 56, y - 50, 112, 96, '#25383b');
+      rect(x - 43, y - 40, 86, 18, '#d0ae58');
+      rect(x - 18, y - 18, 36, 42, state.finished && state.outcome === 'safe' ? '#68a47a' : '#bd5548');
+      rect(x - 60, y + 30, 120, 12, '#a9a28a'); rect(x - 66, y - 58, 132, 8, '#bf5147');
     }
-    const label = done ? '✓ ' + station.label : station.label;
-    textAt(label, x, FLOOR - (station.kind === 'press' ? 168 : station.kind === 'terminal' || station.kind === 'monitor' ? 137 : station.kind === 'worker' ? 89 : 110), c, 11);
+    textAt((done ? '✓ ' : '') + station.label, x, y - (station.kind === 'press' ? 72 : 34), c, 10);
   }
 
   function draw() {
     ctx.imageSmoothingEnabled = false;
-    drawSky();
+    drawFactoryMap();
     stations.forEach(drawStation);
-    // A few sparks make the factory feel active without obscuring text.
-    for (let i = 0; i < 7; i += 1) {
-      const x = (i * 167 + state.lastFrame * 0.24) % WIDTH;
-      rect(x, 190 + Math.sin(state.lastFrame * 0.003 + i) * 11, 3, 3, i % 2 ? '#d2ab55' : '#75a792');
-    }
-    drawWorker(state.x - state.camera, FLOOR - 3);
+    drawWorker(state.x - state.cameraX, state.y - state.cameraY);
     if (state.active && !state.finished) {
       rect(16, 15, 235, 43, '#0a151de8');
-      textAt('TURNO EM ALERTA · 2.0', 27, 34, '#f0d88b', 13, 'left');
-      textAt('← → / A D ANDAR · E INVESTIGAR', 27, 50, '#c1c9bd', 9, 'left');
+      textAt('TURNO EM ALERTA', 27, 34, '#f0d88b', 13, 'left');
+      textAt('↑ ↓ ← → / W A S D · E INVESTIGAR', 27, 50, '#c1c9bd', 9, 'left');
     }
   }
 
   function nearestStation() {
     return stations
-      .map(station => ({ station, distance: Math.abs(station.x - state.x) }))
+      .map(station => ({ station, distance: Math.hypot(station.x - state.x, station.y - state.y) }))
       .filter(item => item.distance <= DISTANCE)
       .sort((a, b) => a.distance - b.distance)[0] || null;
   }
@@ -460,8 +432,10 @@
     state.active = true;
     state.finished = false;
     state.dialogOpen = false;
-    state.x = 90;
-    state.camera = 0;
+    state.x = 840;
+    state.y = 600;
+    state.cameraX = Math.max(0, Math.min(WORLD_WIDTH - WIDTH, state.x - WIDTH / 2));
+    state.cameraY = Math.max(0, Math.min(WORLD_HEIGHT - HEIGHT, state.y - HEIGHT / 2));
     state.found.clear();
     state.solved.clear();
     state.mistakes = 0;
@@ -481,10 +455,15 @@
     if (state.active && !state.dialogOpen && !state.finished) {
       const left = state.keys.ArrowLeft || state.keys.a || state.keys.A;
       const right = state.keys.ArrowRight || state.keys.d || state.keys.D;
-      if (left) state.x -= PLAYER_SPEED * delta;
-      if (right) state.x += PLAYER_SPEED * delta;
-      state.x = Math.max(38, Math.min(WORLD - 48, state.x));
-      state.camera = Math.max(0, Math.min(WORLD - WIDTH, state.x - WIDTH * 0.4));
+      const up = state.keys.ArrowUp || state.keys.w || state.keys.W;
+      const down = state.keys.ArrowDown || state.keys.s || state.keys.S;
+      const dx = Number(Boolean(right)) - Number(Boolean(left));
+      const dy = Number(Boolean(down)) - Number(Boolean(up));
+      const scale = dx && dy ? Math.SQRT1_2 : 1;
+      state.x = Math.max(100, Math.min(WORLD_WIDTH - 100, state.x + dx * PLAYER_SPEED * delta * scale));
+      state.y = Math.max(110, Math.min(WORLD_HEIGHT - 110, state.y + dy * PLAYER_SPEED * delta * scale));
+      state.cameraX = Math.max(0, Math.min(WORLD_WIDTH - WIDTH, state.x - WIDTH / 2));
+      state.cameraY = Math.max(0, Math.min(WORLD_HEIGHT - HEIGHT, state.y - HEIGHT / 2));
       updatePrompt();
     }
     draw();
@@ -515,7 +494,7 @@
 
   document.addEventListener('keydown', event => {
     if (!state.active) return;
-    if (['ArrowLeft', 'ArrowRight', ' ', 'e', 'E'].includes(event.key)) event.preventDefault();
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'e', 'E'].includes(event.key)) event.preventDefault();
     if (event.key === 'Escape' && !dialogue.hidden) {
       closeDialogue();
       return;
