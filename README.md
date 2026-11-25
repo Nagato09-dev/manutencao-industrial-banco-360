@@ -1,11 +1,11 @@
-# Manutenção Industrial · Banco de Dados 360°
+# Manutenção Industrial · Banco de Dados · SENAI
 
 Visualizador web interativo da apresentação do SENAI sobre banco de dados para manutenção industrial. O conteúdo dos 21 slides é exibido a partir das próprias páginas originais do PDF, renderizadas em PNG 1920×1080; textos, números, diagramas, cores e composição não foram redesenhados nem reescritos.
 
 ## Navegação
 
 - Setas ← →, Page Up / Page Down, Espaço, Home e End para navegar.
-- `O` abre a visão geral; `Esc` fecha.
+- `O` abre a lista de slides; `Esc` fecha.
 - `F` alterna tela cheia.
 - Botões na barra inferior e gesto de deslizar no celular também funcionam.
 
@@ -31,7 +31,7 @@ URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industria
 - Título, descrição, keywords, canonical, robots, Open Graph, Twitter Card e JSON-LD (`LearningResource`).
 - A capa original (slide 1) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
 - `sitemap.xml` e `robots.txt` com URLs absolutas alinhadas ao domínio Pages.
-- Favicon vetorial, tema do navegador e página `404.html` com `noindex`.
+- Favicon neutro, tema do navegador e página `404.html` com `noindex`.
 
 Se o repositório, o usuário ou o domínio forem alterados, atualize o canonical e as URLs de Open Graph em `index.html`, `robots.txt`, `sitemap.xml` e neste README.
 
@@ -44,7 +44,7 @@ script.js                     controles e navegação da apresentação
 assets/slides/slide-01.png … slide-21.png
                                páginas originais renderizadas a partir do PDF
 assets/banner-industrial.jpg  arte auxiliar criada para a identidade do site
-favicon.svg                   favicon vetorial
+favicon.svg                   favicon neutro
 site.webmanifest              tema e nome curto
 404.html                      fallback para endereços inexistentes
 robots.txt · sitemap.xml      descoberta e rastreamento
