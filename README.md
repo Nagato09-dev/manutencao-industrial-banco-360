@@ -22,16 +22,6 @@ Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como con
 - `F` alterna tela cheia.
 - Botões na barra inferior e gesto de deslizar no celular também funcionam.
 
-## Executar localmente
-
-Abra `index.html` em um navegador ou inicie um servidor estático no diretório:
-
-```bash
-python3 -m http.server 8000
-```
-
-Acesse `http://localhost:8000`.
-
 ## GitHub Pages
 
 O GitHub Pages publica automaticamente a raiz da branch `main` a cada push. O estado e o endereço estão em **Settings → Pages**.
