@@ -262,7 +262,7 @@
     drawWorker(state.x - state.camera, FLOOR - 3);
     if (state.active && !state.finished) {
       rect(16, 15, 235, 43, '#0a151de8');
-      textAt('TURNO EM ALERTA · V2', 27, 34, '#f0d88b', 13, 'left');
+      textAt('TURNO EM ALERTA · 2.0', 27, 34, '#f0d88b', 13, 'left');
       textAt('← → / A D ANDAR · E INVESTIGAR', 27, 50, '#c1c9bd', 9, 'left');
     }
   }

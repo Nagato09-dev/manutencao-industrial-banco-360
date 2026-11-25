@@ -1,6 +1,6 @@
-# Turno em Alerta — versão 1 (arquivada)
+# Turno em Alerta — versão 1.0 (arquivada)
 
-Esta é uma cópia fiel do jogo ativo antes da V2 investigativa. Foi extraída do commit `bbb0788` (`feat: add pixel-art factory investigation game (#2)`) antes da substituição do arquivo ativo.
+Esta é uma cópia fiel do jogo ativo antes da versão 2.0 investigativa. Foi extraída do commit `bbb0788` (`feat: add pixel-art factory investigation game (#2)`) antes da substituição do arquivo ativo.
 
 ## Conteúdo
 

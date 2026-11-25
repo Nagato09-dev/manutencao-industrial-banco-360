@@ -40,7 +40,7 @@ O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pon
 
 ### Jogo “Turno em Alerta”
 
-A versão ativa é a **V2 investigativa**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. O operador percorre a fábrica em pixel art, reúne quatro evidências (OS-048, relato da operadora, livro de manutenção e etiqueta da prensa) e cruza as pistas em quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`. As alternativas são embaralhadas, a investigação registra tentativas refeitas e a decisão final produz consequências distintas; é possível começar de novo. Use ←/→ ou A/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. A V1 está preservada em `versions/old/v1/`; o código ativo segue estático e compatível com GitHub Pages.
+A versão ativa é a **2.0 investigativa**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. O operador percorre a fábrica em pixel art, reúne quatro evidências (OS-048, relato da operadora, livro de manutenção e etiqueta da prensa) e cruza as pistas em quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`. As alternativas são embaralhadas, a investigação registra tentativas refeitas e a decisão final produz consequências distintas; é possível começar de novo. Use ←/→ ou A/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. A versão 1.0 está preservada em `versoes-antigas/1.0/`; o código ativo segue estático e compatível com GitHub Pages.
 
 ## GitHub Pages
 
@@ -66,8 +66,8 @@ index.html                    menu, opções em “Outros”, vídeo, quiz, jogo
 styles.css                    identidade visual, menu responsivo, quiz, jogo e slides
 script.js                     navegação da apresentação, vídeo, quiz e integração dos painéis
 factory-game.js               lógica independente do jogo em Canvas, diálogos e desafios
-versions/README.md            índice das versões arquivadas do jogo
-versions/old/v1/               código, interface, estilos e nota da V1 (origem: commit bbb0788)
+versoes-antigas/README.md            índice das versões arquivadas do jogo
+versoes-antigas/1.0/               código, interface, estilos e nota da versão 1.0 (origem: commit bbb0788)
 assets/slides/slide-01.png … slide-21.png
                                páginas originais renderizadas a partir do PDF
 assets/group-jojo.mp4          vídeo curto em paisagem para o painel do grupo
