@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
-    <img src="assets/menu-cover.png" alt="Captura do menu inicial do Grupo Vingadores, com os botões Começar e Vídeo" width="100%" />
+    <img src="assets/menu-cover.png" alt="Captura do menu inicial do Grupo Vingadores, com as opções Começar e Outros" width="100%" />
   </a>
 </p>
 
@@ -32,6 +32,12 @@ Escaneie o QR Code para abrir a apresentação:
 - `F` alterna tela cheia.
 - Botões na barra inferior e gesto de deslizar no celular também funcionam.
 
+## Menu “Outros” e quiz de revisão
+
+No menu inicial, **Começar** abre os 21 slides. A opção **Outros** reúne o vídeo do Grupo Vingadores e o quiz de revisão.
+
+O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pontuação ao final. O painel foi ampliado para ocupar mais espaço em telas grandes e celulares. **Ele não fecha sozinho:** depois do resultado, continua aberto até a pessoa escolher **Refazer quiz** ou **Voltar para Outros**. Os slides originais não foram alterados.
+
 ## GitHub Pages
 
 O GitHub Pages publica automaticamente a raiz da branch `main` a cada push. O estado e o endereço estão em **Settings → Pages**.
@@ -42,7 +48,7 @@ URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industria
 
 - HTML semântico em português e metadados disponíveis no documento inicial.
 - Título, descrição, keywords, canonical, robots, Open Graph, Twitter Card e JSON-LD (`LearningResource`).
-- A página inicial oferece “Começar” para abrir os 21 slides e “Outros”, com opções para assistir ao vídeo do Grupo Vingadores ou responder a um quiz de seis perguntas com feedback e pontuação. Os slides continuam intactos.
+- A página inicial oferece “Começar” para abrir os 21 slides e “Outros” para acessar o vídeo e o quiz de revisão. Os slides continuam intactos.
 - A captura do menu inicial (`assets/menu-cover.png`) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
 - `sitemap.xml` e `robots.txt` com URLs absolutas alinhadas ao domínio Pages.
 - Favicon circular com dado e letra G, tema do navegador e página `404.html` com `noindex`.
