@@ -37,7 +37,7 @@
         <h1 id="welcomeTitle">Grupo<br><em>Vingadores</em></h1>
         <div class="welcome-actions">
           <button class="welcome-button welcome-start" id="startPresentationButton" type="button">Começar <span aria-hidden="true">→</span></button>
-          <button class="welcome-button welcome-video" id="videoButton" type="button"><span class="play-mark" aria-hidden="true">▶</span> Vídeo</button>
+          <button class="welcome-button welcome-others" id="othersButton" type="button">Outros <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
@@ -57,6 +57,52 @@
       </div>
       <p class="video-group-name">Grupo Vingadores <span>· SENAI</span></p>
       <p class="video-cast">Gabriel · Yoshikage Kira &nbsp;|&nbsp; Jaco · Diavolo &nbsp;|&nbsp; Davi · Jotaro &nbsp;|&nbsp; Jhon · Koichi Hirose</p>
+    </div>
+  </section>
+  <section class="video-panel" id="othersPanel" aria-labelledby="othersTitle" hidden>
+    <button class="video-back" id="othersBackButton" type="button">← <span>Voltar ao menu</span></button>
+    <div class="video-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>OUTROS RECURSOS</p>
+      <h2 id="othersTitle">Escolha uma opção</h2>
+      <div class="other-options" aria-label="Outros recursos">
+        <button class="other-option" id="videoOption" type="button">
+          <span class="other-option-icon" aria-hidden="true">▶</span>
+          <span class="other-option-copy"><strong>Vídeo</strong><small>Veja a pose do grupo</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="other-option" id="quizOption" type="button">
+          <span class="other-option-icon quiz-option-icon" aria-hidden="true">?</span>
+          <span class="other-option-copy"><strong>Quiz de revisão</strong><small>6 perguntas rápidas sobre o conteúdo</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="video-panel quiz-panel" id="quizPanel" aria-labelledby="quizTitle" hidden>
+    <button class="video-back" id="quizBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="quiz-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>QUIZ DE REVISÃO</p>
+      <h2 id="quizTitle">Vamos revisar os conceitos?</h2>
+      <p class="quiz-intro">Responda às 6 perguntas sobre os temas da apresentação.</p>
+      <div class="quiz-progress" id="quizProgress">
+        <span id="quizProgressLabel">Pergunta 1 de 6</span>
+        <span id="quizScoreLabel">Acertos: 0</span>
+      </div>
+      <div class="quiz-progress-track" id="quizProgressTrack" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1">
+        <div id="quizProgressBar"></div>
+      </div>
+      <div class="quiz-question-card" id="quizQuestionCard">
+        <h3 id="quizQuestion" tabindex="-1"></h3>
+        <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden></p>
+      </div>
+      <button class="quiz-next-button" id="quizNextButton" type="button" disabled>Escolha uma alternativa</button>
+      <div class="quiz-result" id="quizResult" aria-live="polite" hidden>
+        <p class="menu-kicker"><span aria-hidden="true"></span>RESULTADO</p>
+        <h3 id="quizResultTitle"></h3>
+        <p id="quizResultMessage"></p>
+        <button class="quiz-next-button" id="quizRestartButton" type="button">Refazer quiz</button>
+      </div>
     </div>
   </section>
   <a class="skip-link" href="#deck">Pular para a apresentação</a>
