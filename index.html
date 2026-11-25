@@ -30,11 +30,50 @@
   {"@context":"https://schema.org","@type":"LearningResource","name":"Manutenção Industrial — Banco de Dados · SENAI","description":"Apresentação original do SENAI sobre modelagem de banco de dados para manutenção industrial.","inLanguage":"pt-BR","educationalLevel":"Técnico","learningResourceType":"Apresentação de slides","creator":{"@type":"Organization","name":"Grupo Vingadores · SENAI"},"keywords":["Banco de Dados","Manutenção Industrial","SQL","Modelagem relacional","Normalização"]}
   </script>
 </head>
-<body>
+<body class="welcome-mode">
+  <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+    <div class="welcome-grid">
+      <div class="welcome-copy">
+        <p class="menu-kicker"><span aria-hidden="true"></span>SENAI · MANUTENÇÃO INDUSTRIAL</p>
+        <h1 id="welcomeTitle">Banco de<br><em>Dados</em></h1>
+        <p class="welcome-subtitle">Apresentação · Manutenção Industrial</p>
+        <p class="welcome-description">Os 21 slides originais sobre modelagem, SQL e manutenção industrial.</p>
+        <div class="welcome-actions">
+          <button class="welcome-button welcome-start" id="startPresentationButton" type="button">Começar <span aria-hidden="true">→</span></button>
+          <button class="welcome-button welcome-video" id="videoButton" type="button"><span class="play-mark" aria-hidden="true">▶</span> Vídeo</button>
+        </div>
+        <p class="welcome-credit">Grupo Vingadores <span>· SENAI</span></p>
+      </div>
+      <aside class="welcome-side" aria-label="Resumo da apresentação">
+        <span class="welcome-side-label">CONTEÚDO ORIGINAL</span>
+        <strong>21</strong>
+        <span class="welcome-side-label">SLIDES</span>
+        <i aria-hidden="true"></i>
+        <p>Banco de dados<br>para manutenção industrial</p>
+      </aside>
+    </div>
+  </section>
+  <section class="video-panel" id="videoPanel" aria-labelledby="videoTitle" hidden>
+    <button class="video-back" id="videoBackButton" type="button">← <span>Voltar ao menu</span></button>
+    <div class="video-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>VÍDEO DO GRUPO</p>
+      <h2 id="videoTitle">Pose de equipe</h2>
+      <div class="video-frame">
+        <div class="video-placeholder" id="videoPlaceholder" role="status" hidden>
+          <span class="play-mark" aria-hidden="true">▶</span>
+          <p>Não foi possível carregar o vídeo</p>
+          <small>Tente novamente mais tarde</small>
+        </div>
+        <video id="groupVideo" src="./assets/group-jojo.mp4" controls playsinline muted loop preload="metadata" aria-label="Quatro personagens de JoJo em uma pose dramática de equipe">Seu navegador não suporta a reprodução deste vídeo.</video>
+      </div>
+      <p class="video-group-name">Grupo Vingadores <span>· SENAI</span></p>
+      <p class="video-cast">Gabriel · Yoshikage Kira &nbsp;|&nbsp; Jaco · Diavolo &nbsp;|&nbsp; Davi · Jotaro &nbsp;|&nbsp; Jhon · Koichi Hirose</p>
+    </div>
+  </section>
   <a class="skip-link" href="#deck">Pular para a apresentação</a>
   <header class="topbar" aria-label="Controles da apresentação">
     <a class="brand" id="restartLink" href="#inicio" aria-label="Voltar à capa da apresentação"><span class="brand-name">Banco de Dados · SENAI</span></a>
-    <div class="top-actions"><span class="deck-label">MANUTENÇÃO INDUSTRIAL</span><button class="icon-button" id="overviewButton" aria-label="Abrir lista de slides" title="Abrir lista de slides (O)">Slides</button><button class="icon-button" id="fullscreenButton" aria-label="Entrar em tela cheia" title="Tela cheia (F)">Tela cheia</button></div>
+    <div class="top-actions"><span class="deck-label">MANUTENÇÃO INDUSTRIAL</span><button class="icon-button" id="menuButton" type="button">Menu</button><button class="icon-button" id="overviewButton" aria-label="Abrir lista de slides" title="Abrir lista de slides (O)">Slides</button><button class="icon-button" id="fullscreenButton" aria-label="Entrar em tela cheia" title="Tela cheia (F)">Tela cheia</button></div>
   </header>
   <main id="deck" class="deck" aria-label="Apresentação original Manutenção Industrial — Banco de Dados · SENAI">
     <h1 class="visually-hidden">Manutenção Industrial — Banco de Dados · SENAI</h1>
@@ -109,7 +148,7 @@
   </main>
   <nav class="deck-controls" aria-label="Navegação entre slides"><button id="prevButton" class="nav-button" aria-label="Slide anterior">← <span>ANTERIOR</span></button><div class="dot-nav" id="dotNav" aria-label="Selecionar slide"></div><button id="nextButton" class="nav-button next-nav" aria-label="Próximo slide"><span>PRÓXIMO</span> →</button></nav>
   <div class="overview" id="overview" aria-hidden="true"><div class="overview-header"><h2>Ir para slide</h2><button class="icon-button" id="closeOverview" aria-label="Fechar lista de slides">Fechar</button></div><div class="overview-grid" id="overviewGrid"></div></div>
-  <noscript><style>.slide{display:flex!important;position:relative;min-height:90vh}.slides{height:auto}.deck{position:relative;inset:auto;overflow:visible;padding-top:var(--bar)}.slide-counter,.progress-track,.deck-controls,.topbar{display:none!important}.original-slide-image{width:100%;height:auto}.visually-hidden{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style><div class="noscript-note">JavaScript está desativado: os slides originais estão disponíveis em sequência para leitura.</div></noscript>
+  <noscript><style>html,body{height:auto;min-height:100%;overflow:auto!important}.welcome-screen,.video-panel{display:none!important}.welcome-mode .deck{display:block!important}.slide{display:flex!important;position:relative;min-height:90vh}.slides{height:auto}.deck{position:relative;inset:auto;overflow:visible;padding-top:var(--bar)}.slide-counter,.progress-track,.deck-controls,.topbar{display:none!important}.original-slide-image{width:100%;height:auto}.visually-hidden{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style><div class="noscript-note">JavaScript está desativado: os slides originais estão disponíveis em sequência para leitura.</div></noscript>
   <script src="./script.js" defer></script>
 </body>
 </html>
