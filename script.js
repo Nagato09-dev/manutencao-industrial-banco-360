@@ -65,7 +65,8 @@
     const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
   }, { passive: true });
-  document.getElementById('restartLink').addEventListener('click', e => { e.preventDefault(); go(0); });
+  const restartLink = document.getElementById('restartLink');
+  if (restartLink) restartLink.addEventListener('click', e => { e.preventDefault(); go(0); });
   const match = location.hash.match(/^#slide-(\d+)$/);
   go(match ? Number(match[1]) - 1 : 0, false);
 })();
