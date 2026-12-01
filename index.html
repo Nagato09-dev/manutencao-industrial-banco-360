@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c25">
-  <meta name="description" content="Apresentação de 29 slides sobre banco de dados e manutenção industrial, com 24 páginas originais, 4 complementares de DDL e 1 exemplo aplicado de DML. Consulte os diagramas, exemplos SQL e conceitos exatamente como no material do SENAI.">
+  <meta name="description" content="Apresentação de 30 slides sobre banco de dados e manutenção industrial, com 24 páginas originais, 4 complementares de DDL, 1 exemplo aplicado de DML e 1 síntese de EXPLAIN. Consulte os diagramas, exemplos SQL e conceitos exatamente como no material do SENAI.">
   <meta name="keywords" content="banco de dados, manutenção industrial, modelagem de dados, normalização 3FN, SQL, SENAI">
   <meta name="author" content="Grupo Vingadores — SENAI">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,13 +16,13 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Banco de Dados · SENAI">
   <meta property="og:title" content="Manutenção Industrial — Banco de Dados | SENAI">
-  <meta property="og:description" content="Os 24 slides originais são preservados e recebem 4 slides complementares de DDL e 1 exemplo aplicado de INSERT.">
+  <meta property="og:description" content="Os 24 slides originais são preservados e recebem 4 slides complementares de DDL, 1 exemplo aplicado de INSERT e 1 síntese de EXPLAIN.">
   <meta property="og:url" content="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/">
   <meta property="og:image" content="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/assets/menu-cover.png">
   <meta property="og:image:alt" content="Captura do menu inicial do Grupo Vingadores, com os botões Começar e Vídeo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Manutenção Industrial — Banco de Dados | SENAI">
-  <meta name="twitter:description" content="Os 24 slides originais da apresentação são preservados, com 4 slides complementares de DDL e 1 exemplo aplicado de INSERT.">
+  <meta name="twitter:description" content="Os 24 slides originais da apresentação são preservados, com 4 slides complementares de DDL, 1 exemplo aplicado de INSERT e 1 síntese de EXPLAIN.">
   <meta name="twitter:image" content="https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/assets/menu-cover.png">
   <title>Manutenção Industrial — Banco de Dados | SENAI</title>
   <link rel="stylesheet" href="./styles.css">
@@ -136,96 +136,99 @@
   </header>
   <main id="deck" class="deck" aria-label="Apresentação original Manutenção Industrial — Banco de Dados · SENAI">
     <h1 class="visually-hidden">Manutenção Industrial — Banco de Dados · SENAI</h1>
-    <p class="visually-hidden">Visualizador dos 24 slides originais do PDF, seguido de 4 slides complementares de DDL e 1 exemplo aplicado de INSERT. O conteúdo original é preservado.</p>
-    <div class="slide-counter" aria-live="polite"><span id="currentSlide">01</span><span class="counter-divider">/</span><span id="totalSlides">29</span></div>
+    <p class="visually-hidden">Visualizador dos 24 slides originais do PDF, seguido de 4 slides complementares de DDL, 1 exemplo aplicado de INSERT e 1 síntese de EXPLAIN. O conteúdo original é preservado.</p>
+    <div class="slide-counter" aria-live="polite"><span id="currentSlide">01</span><span class="counter-divider">/</span><span id="totalSlides">30</span></div>
     <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
     <div class="slides" id="slides">
-      <section class="slide image-slide active" id="inicio" data-title="Manutenção Industrial" aria-label="Slide original 1 de 29: Manutenção Industrial">
-        <img class="original-slide-image" src="./assets/slides/slide-01.png" width="1920" height="1080" alt="Slide original 1 de 29 — Manutenção Industrial. Página completa do PDF, sem alterações." fetchpriority="high" decoding="async">
+      <section class="slide image-slide active" id="inicio" data-title="Manutenção Industrial" aria-label="Slide original 1 de 30: Manutenção Industrial">
+        <img class="original-slide-image" src="./assets/slides/slide-01.png" width="1920" height="1080" alt="Slide original 1 de 30 — Manutenção Industrial. Página completa do PDF, sem alterações." fetchpriority="high" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Cenário e problema" aria-label="Slide original 2 de 29: Cenário e problema">
-        <img class="original-slide-image" src="./assets/slides/slide-02.png" width="1920" height="1080" alt="Slide original 2 de 29 — Cenário e problema. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Cenário e problema" aria-label="Slide original 2 de 30: Cenário e problema">
+        <img class="original-slide-image" src="./assets/slides/slide-02.png" width="1920" height="1080" alt="Slide original 2 de 30 — Cenário e problema. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Erros encontrados" aria-label="Slide original 3 de 29: Erros encontrados">
-        <img class="original-slide-image" src="./assets/slides/slide-03.png" width="1920" height="1080" alt="Slide original 3 de 29 — Erros encontrados. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Erros encontrados" aria-label="Slide original 3 de 30: Erros encontrados">
+        <img class="original-slide-image" src="./assets/slides/slide-03.png" width="1920" height="1080" alt="Slide original 3 de 30 — Erros encontrados. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Regras de negócio" aria-label="Slide original 4 de 29: Regras de negócio">
-        <img class="original-slide-image" src="./assets/slides/slide-04.png" width="1920" height="1080" alt="Slide original 4 de 29 — Regras de negócio. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Regras de negócio" aria-label="Slide original 4 de 30: Regras de negócio">
+        <img class="original-slide-image" src="./assets/slides/slide-04.png" width="1920" height="1080" alt="Slide original 4 de 30 — Regras de negócio. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="MER (modelo conceitual)" aria-label="Slide original 5 de 29: MER (modelo conceitual)">
-        <img class="original-slide-image" src="./assets/slides/slide-05.png" width="1920" height="1080" alt="Slide original 5 de 29 — MER (modelo conceitual). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="MER (modelo conceitual)" aria-label="Slide original 5 de 30: MER (modelo conceitual)">
+        <img class="original-slide-image" src="./assets/slides/slide-05.png" width="1920" height="1080" alt="Slide original 5 de 30 — MER (modelo conceitual). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DER (modelo lógico)" aria-label="Slide original 6 de 29: DER (modelo lógico)">
-        <img class="original-slide-image" src="./assets/slides/slide-06.png" width="1920" height="1080" alt="Slide original 6 de 29 — DER (modelo lógico). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DER (modelo lógico)" aria-label="Slide original 6 de 30: DER (modelo lógico)">
+        <img class="original-slide-image" src="./assets/slides/slide-06.png" width="1920" height="1080" alt="Slide original 6 de 30 — DER (modelo lógico). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Dicionário de Dados (1/3)" aria-label="Slide original 7 de 29: Dicionário de Dados (1/3)">
-        <img class="original-slide-image" src="./assets/slides/slide-07.png" width="1920" height="1080" alt="Slide original 7 de 29 — Dicionário de Dados (1/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Dicionário de Dados (1/3)" aria-label="Slide original 7 de 30: Dicionário de Dados (1/3)">
+        <img class="original-slide-image" src="./assets/slides/slide-07.png" width="1920" height="1080" alt="Slide original 7 de 30 — Dicionário de Dados (1/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Dicionário de Dados (2/3)" aria-label="Slide original 8 de 29: Dicionário de Dados (2/3)">
-        <img class="original-slide-image" src="./assets/slides/slide-08.png" width="1920" height="1080" alt="Slide original 8 de 29 — Dicionário de Dados (2/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Dicionário de Dados (2/3)" aria-label="Slide original 8 de 30: Dicionário de Dados (2/3)">
+        <img class="original-slide-image" src="./assets/slides/slide-08.png" width="1920" height="1080" alt="Slide original 8 de 30 — Dicionário de Dados (2/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Dicionário de Dados (3/3)" aria-label="Slide original 9 de 29: Dicionário de Dados (3/3)">
-        <img class="original-slide-image" src="./assets/slides/slide-09.png" width="1920" height="1080" alt="Slide original 9 de 29 — Dicionário de Dados (3/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Dicionário de Dados (3/3)" aria-label="Slide original 9 de 30: Dicionário de Dados (3/3)">
+        <img class="original-slide-image" src="./assets/slides/slide-09.png" width="1920" height="1080" alt="Slide original 9 de 30 — Dicionário de Dados (3/3). Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DDL: tabelas e tipos de dados" aria-label="Slide original 10 de 29: DDL — tabelas e tipos de dados">
-        <img class="original-slide-image" src="./assets/slides/slide-10.png" width="1920" height="1080" alt="Slide original 10 de 29 — DDL: tabelas e tipos de dados." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DDL: tabelas e tipos de dados" aria-label="Slide original 10 de 30: DDL — tabelas e tipos de dados">
+        <img class="original-slide-image" src="./assets/slides/slide-10.png" width="1920" height="1080" alt="Slide original 10 de 30 — DDL: tabelas e tipos de dados." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DDL: chaves e constraints" aria-label="Slide original 11 de 29: DDL — chaves, restrições e relacionamentos">
-        <img class="original-slide-image" src="./assets/slides/slide-11.png" width="1920" height="1080" alt="Slide original 11 de 29 — DDL: chaves, restrições e relacionamentos." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DDL: chaves e constraints" aria-label="Slide original 11 de 30: DDL — chaves, restrições e relacionamentos">
+        <img class="original-slide-image" src="./assets/slides/slide-11.png" width="1920" height="1080" alt="Slide original 11 de 30 — DDL: chaves, restrições e relacionamentos." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DDL: técnico" aria-label="Slide complementar 12 de 29: DDL — técnico">
+      <section class="slide image-slide" data-title="DDL: técnico" aria-label="Slide complementar 12 de 30: DDL — técnico">
         <img class="original-slide-image" src="./assets/slides/ddl-tecnico.png" width="1920" height="1080" alt="Slide complementar sobre a tabela tecnico e a restrição UNIQUE." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DDL: serviço" aria-label="Slide complementar 13 de 29: DDL — serviço">
+      <section class="slide image-slide" data-title="DDL: serviço" aria-label="Slide complementar 13 de 30: DDL — serviço">
         <img class="original-slide-image" src="./assets/slides/ddl-servico.png" width="1920" height="1080" alt="Slide complementar sobre a tabela servico e seu papel no catálogo de serviços." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DDL: manutenção e serviço" aria-label="Slide complementar 14 de 29: DDL — manutencao_servico">
+      <section class="slide image-slide" data-title="DDL: manutenção e serviço" aria-label="Slide complementar 14 de 30: DDL — manutencao_servico">
         <img class="original-slide-image" src="./assets/slides/ddl-manutencao-servico.png" width="1920" height="1080" alt="Slide complementar sobre a tabela associativa manutencao_servico e sua chave composta." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DDL: ordem de criação" aria-label="Slide complementar 15 de 29: DDL — ordem de criação das tabelas">
+      <section class="slide image-slide" data-title="DDL: ordem de criação" aria-label="Slide complementar 15 de 30: DDL — ordem de criação das tabelas">
         <img class="original-slide-image" src="./assets/slides/ddl-ordem-execucao.png" width="1920" height="1080" alt="Slide complementar sobre a ordem de criação das seis tabelas e as dependências das chaves estrangeiras." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DML: INSERT aplicado" aria-label="Slide complementar 16 de 29: DML — INSERT aplicado">
+      <section class="slide image-slide" data-title="DML: INSERT aplicado" aria-label="Slide complementar 16 de 30: DML — INSERT aplicado">
         <img class="original-slide-image" src="./assets/slides/dml-insert-aplicado.png" width="1920" height="1080" alt="Slide complementar com um INSERT real do SQL e o registro de máquina resultante." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DML: cadastros e manipulação" aria-label="Slide original 17 de 29: DML — cadastros, atualização e exclusão">
-        <img class="original-slide-image" src="./assets/slides/slide-12.png" width="1920" height="1080" alt="Slide original 17 de 29 — DML: cadastros, atualização e exclusão." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DML: cadastros e manipulação" aria-label="Slide original 17 de 30: DML — cadastros, atualização e exclusão">
+        <img class="original-slide-image" src="./assets/slides/slide-12.png" width="1920" height="1080" alt="Slide original 17 de 30 — DML: cadastros, atualização e exclusão." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DQL (1/3): manutenções realizadas" aria-label="Slide original 18 de 29: DQL (1/3): manutenções realizadas">
-        <img class="original-slide-image" src="./assets/slides/slide-13.png" width="1920" height="1080" alt="Slide original 18 de 29 — DQL (1/3): manutenções realizadas. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DQL (1/3): manutenções realizadas" aria-label="Slide original 18 de 30: DQL (1/3): manutenções realizadas">
+        <img class="original-slide-image" src="./assets/slides/slide-13.png" width="1920" height="1080" alt="Slide original 18 de 30 — DQL (1/3): manutenções realizadas. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DQL (2/3): ordens em aberto" aria-label="Slide original 19 de 29: DQL (2/3): ordens em aberto">
-        <img class="original-slide-image" src="./assets/slides/slide-14.png" width="1920" height="1080" alt="Slide original 19 de 29 — DQL (2/3): ordens em aberto. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DQL (2/3): ordens em aberto" aria-label="Slide original 19 de 30: DQL (2/3): ordens em aberto">
+        <img class="original-slide-image" src="./assets/slides/slide-14.png" width="1920" height="1080" alt="Slide original 19 de 30 — DQL (2/3): ordens em aberto. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="DQL (3/3): custo por máquina" aria-label="Slide original 20 de 29: DQL (3/3): custo por máquina">
-        <img class="original-slide-image" src="./assets/slides/slide-15.png" width="1920" height="1080" alt="Slide original 20 de 29 — DQL (3/3): custo por máquina. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="DQL (3/3): custo por máquina" aria-label="Slide original 20 de 30: DQL (3/3): custo por máquina">
+        <img class="original-slide-image" src="./assets/slides/slide-15.png" width="1920" height="1080" alt="Slide original 20 de 30 — DQL (3/3): custo por máquina. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="TCL: transação" aria-label="Slide original 21 de 29: TCL: transação">
-        <img class="original-slide-image" src="./assets/slides/slide-16.png" width="1920" height="1080" alt="Slide original 21 de 29 — TCL: transação. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="TCL: transação" aria-label="Slide original 21 de 30: TCL: transação">
+        <img class="original-slide-image" src="./assets/slides/slide-16.png" width="1920" height="1080" alt="Slide original 21 de 30 — TCL: transação. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Normalização: 1FN" aria-label="Slide original 22 de 29: Normalização: 1FN">
-        <img class="original-slide-image" src="./assets/slides/slide-17.png" width="1920" height="1080" alt="Slide original 22 de 29 — Normalização: 1FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Normalização: 1FN" aria-label="Slide original 22 de 30: Normalização: 1FN">
+        <img class="original-slide-image" src="./assets/slides/slide-17.png" width="1920" height="1080" alt="Slide original 22 de 30 — Normalização: 1FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Normalização: 2FN" aria-label="Slide original 23 de 29: Normalização: 2FN">
-        <img class="original-slide-image" src="./assets/slides/slide-18.png" width="1920" height="1080" alt="Slide original 23 de 29 — Normalização: 2FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Normalização: 2FN" aria-label="Slide original 23 de 30: Normalização: 2FN">
+        <img class="original-slide-image" src="./assets/slides/slide-18.png" width="1920" height="1080" alt="Slide original 23 de 30 — Normalização: 2FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Normalização: 3FN" aria-label="Slide original 24 de 29: Normalização: 3FN">
-        <img class="original-slide-image" src="./assets/slides/slide-19.png" width="1920" height="1080" alt="Slide original 24 de 29 — Normalização: 3FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Normalização: 3FN" aria-label="Slide original 24 de 30: Normalização: 3FN">
+        <img class="original-slide-image" src="./assets/slides/slide-19.png" width="1920" height="1080" alt="Slide original 24 de 30 — Normalização: 3FN. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="INDEX (1/3): status e prioridade" aria-label="Slide original 25 de 29: INDEX (1/3): status e prioridade">
-        <img class="original-slide-image" src="./assets/slides/slide-20.png" width="1920" height="1080" alt="Slide original 25 de 29 — INDEX (1/3): status e prioridade. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="INDEX (1/3): status e prioridade" aria-label="Slide original 25 de 30: INDEX (1/3): status e prioridade">
+        <img class="original-slide-image" src="./assets/slides/slide-20.png" width="1920" height="1080" alt="Slide original 25 de 30 — INDEX (1/3): status e prioridade. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="INDEX (2/3): faixa de datas" aria-label="Slide original 26 de 29: INDEX (2/3): faixa de datas">
-        <img class="original-slide-image" src="./assets/slides/slide-21.png" width="1920" height="1080" alt="Slide original 26 de 29 — INDEX (2/3): faixa de datas. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="INDEX (2/3): faixa de datas" aria-label="Slide original 26 de 30: INDEX (2/3): faixa de datas">
+        <img class="original-slide-image" src="./assets/slides/slide-21.png" width="1920" height="1080" alt="Slide original 26 de 30 — INDEX (2/3): faixa de datas. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="INDEX (3/3): custo por máquina" aria-label="Slide original 27 de 29: INDEX (3/3): custo por máquina">
-        <img class="original-slide-image" src="./assets/slides/slide-22.png" width="1920" height="1080" alt="Slide original 27 de 29 — INDEX (3/3): custo por máquina. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="INDEX (3/3): custo por máquina" aria-label="Slide original 27 de 30: INDEX (3/3): custo por máquina">
+        <img class="original-slide-image" src="./assets/slides/slide-22.png" width="1920" height="1080" alt="Slide original 27 de 30 — INDEX (3/3): custo por máquina. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="Conclusão" aria-label="Slide original 28 de 29: Conclusão">
-        <img class="original-slide-image" src="./assets/slides/slide-23.png" width="1920" height="1080" alt="Slide original 28 de 29 — Conclusão. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="EXPLAIN: como ler o resultado" aria-label="Slide complementar 28 de 30: EXPLAIN — como ler o resultado">
+        <img class="original-slide-image" src="./assets/slides/explain-leitura.png" width="1920" height="1080" alt="Slide complementar que resume como explicar a consulta, o índice e a leitura antes e depois no EXPLAIN." loading="lazy" decoding="async">
       </section>
-      <section class="slide image-slide" data-title="COMMIT;" aria-label="Slide original 29 de 29: encerramento COMMIT">
-        <img class="original-slide-image" src="./assets/slides/slide-24.png" width="1920" height="1080" alt="Slide original 29 de 29 — encerramento COMMIT. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      <section class="slide image-slide" data-title="Conclusão" aria-label="Slide original 29 de 30: Conclusão">
+        <img class="original-slide-image" src="./assets/slides/slide-23.png" width="1920" height="1080" alt="Slide original 29 de 30 — Conclusão. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
+      </section>
+      <section class="slide image-slide" data-title="COMMIT;" aria-label="Slide original 30 de 30: encerramento COMMIT">
+        <img class="original-slide-image" src="./assets/slides/slide-24.png" width="1920" height="1080" alt="Slide original 30 de 30 — encerramento COMMIT. Página completa do PDF, sem alterações." loading="lazy" decoding="async">
       </section>
     </div>
   </main>

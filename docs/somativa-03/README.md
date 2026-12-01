@@ -15,8 +15,9 @@ A apresentação original tinha 24 páginas rasterizadas. Foram preservadas as p
 3. **Manutenção-serviço** — tabela associativa, duas `FOREIGN KEY` e chave primária composta;
 4. **Ordem de criação** — dependências entre as seis tabelas e sequência segura de criação.
 5. **DML com INSERT** — cadastro aplicado de uma máquina e registro resultante.
+6. **EXPLAIN** — leitura orientada da consulta, do índice e do plano antes/depois.
 
-A apresentação passou a ter **29 slides**, mantendo o fluxo:
+A apresentação passou a ter **30 slides**, mantendo o fluxo:
 
 `Dicionário de Dados → DDL completo → DML → DQL → TCL → Normalização → Índices → Conclusão`
 
@@ -35,4 +36,4 @@ A apresentação passou a ter **29 slides**, mantendo o fluxo:
 
 Os 24 slides de origem ficam em `assets/slides/slide-01.png` até `slide-24.png`. Os complementos de DDL ficam na mesma pasta com os nomes `ddl-*.png` e são inseridos na navegação entre os slides 11 e 12 originais.
 
-O `EXPLAIN` não foi alterado nesta etapa. O foco do complemento de DML foi o `INSERT`, deixando `UPDATE` e `DELETE` no slide original para preservar a sequência existente.
+A seção de `EXPLAIN` recebeu uma síntese orientada. Os resultados numéricos continuam tratados como esperados até serem confirmados no MySQL; `UPDATE` e `DELETE` permanecem no slide original.
