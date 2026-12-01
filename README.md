@@ -8,7 +8,7 @@
 
 ## Sobre o projeto
 
-Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em 21 slides originais.
+Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em 23 slides originais.
 
 - **Acessar a apresentação:** [gabrielaraujo-eng.github.io/manutencao-industrial-banco-360](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/)
 - **Conteúdo:** fundamentos de banco de dados, modelagem relacional, dicionário de dados e exemplos SQL aplicados à manutenção industrial.
@@ -34,7 +34,7 @@ Escaneie o QR Code para abrir a apresentação:
 
 ## Menu “Outros” e quiz de revisão
 
-No menu inicial, **Começar** abre os 21 slides. A opção **Outros** reúne o vídeo do Grupo Vingadores, o quiz de revisão e o jogo original **Turno em Alerta**, mantidos juntos neste repositório.
+No menu inicial, **Começar** abre os 23 slides. A opção **Outros** reúne o vídeo do Grupo Vingadores, o quiz de revisão e o jogo original **Turno em Alerta**, mantidos juntos neste repositório.
 
 O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pontuação ao final. O painel foi ampliado para ocupar mais espaço em telas grandes e celulares. **Ele não fecha sozinho:** depois do resultado, continua aberto até a pessoa escolher **Refazer quiz** ou **Voltar para Outros**. Os slides originais não foram alterados.
 
@@ -51,7 +51,7 @@ URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industria
 
 - HTML semântico em português e metadados disponíveis no documento inicial.
 - Título, descrição, keywords, canonical, robots, Open Graph, Twitter Card e JSON-LD (`LearningResource`).
-- A página inicial oferece “Começar” para abrir os 21 slides e “Outros” para acessar vídeo, quiz e jogo, todos estáticos no GitHub Pages. Os slides continuam intactos.
+- A página inicial oferece “Começar” para abrir os 23 slides e “Outros” para acessar vídeo, quiz e jogo, todos estáticos no GitHub Pages. Os slides continuam intactos.
 - A captura do menu inicial (`assets/menu-cover.png`) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
 - `sitemap.xml` e `robots.txt` com URLs absolutas alinhadas ao domínio Pages.
 - Favicon circular com dado e letra G, tema do navegador e página `404.html` com `noindex`.
