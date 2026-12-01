@@ -93,7 +93,7 @@
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'overview-item';
-    item.innerHTML = `<span class="item-num">${pad(i + 1)} / 24</span><span class="item-title"></span>`;
+    item.innerHTML = `<span class="item-num">${pad(i + 1)} / ${slides.length}</span><span class="item-title"></span>`;
     item.querySelector('.item-title').textContent = title;
     item.addEventListener('click', () => { go(i); closeOverview(); });
     grid.appendChild(item);
