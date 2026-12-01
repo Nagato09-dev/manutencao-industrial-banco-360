@@ -8,7 +8,7 @@
 
 ## Sobre o projeto
 
-Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em 24 slides originais e 4 slides complementares de DDL.
+Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em 24 slides originais, 4 slides complementares de DDL e 1 exemplo aplicado de INSERT.
 
 - **Acessar a apresentação:** [gabrielaraujo-eng.github.io/manutencao-industrial-banco-360](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/)
 - **Conteúdo:** fundamentos de banco de dados, modelagem relacional, dicionário de dados e exemplos SQL aplicados à manutenção industrial.
@@ -34,7 +34,7 @@ Escaneie o QR Code para abrir a apresentação:
 
 ## Menu “Outros” e quiz de revisão
 
-No menu inicial, **Começar** abre os 28 slides. A opção **Outros** reúne o vídeo do Grupo Vingadores, o quiz de revisão e o jogo original **Turno em Alerta**, mantidos juntos neste repositório.
+No menu inicial, **Começar** abre os 29 slides. A opção **Outros** reúne o vídeo do Grupo Vingadores, o quiz de revisão e o jogo original **Turno em Alerta**, mantidos juntos neste repositório.
 
 O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pontuação ao final. O painel foi ampliado para ocupar mais espaço em telas grandes e celulares. **Ele não fecha sozinho:** depois do resultado, continua aberto até a pessoa escolher **Refazer quiz** ou **Voltar para Outros**. Os 24 slides originais foram preservados; o bloco de DDL recebeu quatro páginas complementares.
 
@@ -51,7 +51,7 @@ URL pública esperada: <https://gabrielaraujo-eng.github.io/manutencao-industria
 
 - HTML semântico em português e metadados disponíveis no documento inicial.
 - Título, descrição, keywords, canonical, robots, Open Graph, Twitter Card e JSON-LD (`LearningResource`).
-- A página inicial oferece “Começar” para abrir os 28 slides e “Outros” para acessar vídeo, quiz e jogo, todos estáticos no GitHub Pages. Os slides continuam intactos.
+- A página inicial oferece “Começar” para abrir os 29 slides e “Outros” para acessar vídeo, quiz e jogo, todos estáticos no GitHub Pages. Os slides continuam intactos.
 - A captura do menu inicial (`assets/menu-cover.png`) é usada como imagem de compartilhamento; os slides são rotulados e navegáveis sem alterar seu conteúdo visual.
 - `sitemap.xml` e `robots.txt` com URLs absolutas alinhadas ao domínio Pages.
 - Favicon circular com dado e letra G, tema do navegador e página `404.html` com `noindex`.
@@ -83,7 +83,7 @@ site.webmanifest              tema e nome curto
 robots.txt · sitemap.xml      descoberta e rastreamento
 ```
 
-A interface do site e seus controles ficam fora da área dos slides. As 24 páginas originais são encaixadas por inteiro, sem corte, e quatro páginas complementares detalham o DDL completo.
+A interface do site e seus controles ficam fora da área dos slides. As 24 páginas originais são encaixadas por inteiro, sem corte, e quatro páginas complementares detalham o DDL completo e uma página mostra um INSERT aplicado.
 
 
 ## Vídeo do grupo
