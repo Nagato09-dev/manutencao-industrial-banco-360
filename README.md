@@ -8,7 +8,7 @@
 
 ## Sobre o projeto
 
-Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em 24 slides originais, 4 slides complementares de DDL, 1 exemplo aplicado de INSERT e 1 síntese de EXPLAIN.
+Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em uma apresentação de 30 slides, com abertura redesenhada, 4 slides complementares de DDL, 1 exemplo aplicado de INSERT e 1 síntese de EXPLAIN.
 
 - **Acessar a apresentação:** [gabrielaraujo-eng.github.io/manutencao-industrial-banco-360](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/)
 - **Conteúdo:** fundamentos de banco de dados, modelagem relacional, dicionário de dados e exemplos SQL aplicados à manutenção industrial.
@@ -36,7 +36,7 @@ Escaneie o QR Code para abrir a apresentação:
 
 No menu inicial, **Começar** abre os 30 slides. A opção **Outros** reúne o vídeo do Grupo Vingadores, o quiz de revisão e o jogo original **Turno em Alerta**, mantidos juntos neste repositório.
 
-O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pontuação ao final. O painel foi ampliado para ocupar mais espaço em telas grandes e celulares. **Ele não fecha sozinho:** depois do resultado, continua aberto até a pessoa escolher **Refazer quiz** ou **Voltar para Outros**. Os 24 slides originais foram preservados; o bloco de DDL recebeu quatro páginas complementares.
+O quiz tem seis perguntas, mostra feedback após cada resposta e apresenta a pontuação ao final. O painel foi ampliado para ocupar mais espaço em telas grandes e celulares. **Ele não fecha sozinho:** depois do resultado, continua aberto até a pessoa escolher **Refazer quiz** ou **Voltar para Outros**. A abertura foi redesenhada para contextualizar o caso da prensa hidráulica; o bloco de DDL recebeu quatro páginas complementares.
 
 ### Jogo “Turno em Alerta”
 A versão ativa é a **2.2**, implementada em HTML Canvas e JavaScript puro, sem servidor, login, banco de dados online, bibliotecas externas ou dependência de outro repositório. A abertura começa com o operador junto à prensa 04: a OS-048 registra três serviços, mas o turno confirma apenas uma lubrificação, então o sistema bloqueia a máquina por inconsistência no banco de dados. O operador deve investigar a ordem, o relato, o livro e a placa da máquina, corrigir os registros com segurança e só liberar a prensa após inspeção. A fábrica é vista de cima, com setores conectados — escritório, linha de produção, arquivo de manutenção e sala de dados — e movimento livre em quatro direções. O jogo inclui quatro análises sobre relação 1:N, 1FN, `JOIN` e transações com `SAVEPOINT`/`ROLLBACK`; as alternativas são embaralhadas e é possível começar de novo. Use as setas ou W/A/S/D para andar, **E** para interagir e **Esc** para fechar uma caixa de diálogo. As versões 1.0, 2.0 e 2.1 estão preservadas em `versoes-antigas/`; o código ativo segue estático e compatível com GitHub Pages. A identificação de versão permanece apenas na documentação, não na interface do jogo.
@@ -83,7 +83,7 @@ site.webmanifest              tema e nome curto
 robots.txt · sitemap.xml      descoberta e rastreamento
 ```
 
-A interface do site e seus controles ficam fora da área dos slides. As 24 páginas originais são encaixadas por inteiro, sem corte, e quatro páginas complementares detalham o DDL, uma página mostra um INSERT aplicado e outra resume o EXPLAIN.
+A interface do site e seus controles ficam fora da área dos slides. A abertura foi redesenhada com uma capa industrial, um caso real de ordem urgente e um diagnóstico visual. As demais páginas preservam o conteúdo técnico, com quatro páginas complementares de DDL, uma página de INSERT aplicado e outra de EXPLAIN.
 
 
 ## Vídeo do grupo
